@@ -86,7 +86,6 @@ resource "terraform_data" "cluster_bootstrap" {
     [for name in sort(keys(local.nodes)) : hcloud_server_network.kubernetes[name].mac_address],
     [filesha256("${path.module}/bootstrap-cluster.sh")],
     [for file_path in sort(tolist(setunion(
-      fileset(path.module, "cka/**"),
       fileset(path.module, "cks/**"),
       fileset(path.module, "scripts/**"),
       fileset(path.module, "systemd/**")

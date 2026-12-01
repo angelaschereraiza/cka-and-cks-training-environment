@@ -11,6 +11,12 @@ users:
 disable_root: true
 ssh_pwauth: false
 write_files:
+- path: /etc/profile.d/cks-lab.sh
+  permissions: '0644'
+  content: |
+    export EDITOR=vim
+    export KUBE_EDITOR=vim
+    export CKS_LAB=/opt/cks
 - path: /etc/modules-load.d/kubernetes.conf
   permissions: '0644'
   content: |

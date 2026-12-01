@@ -38,7 +38,6 @@ systemctl enable kubelet
 systemctl enable --now apparmor
 systemctl enable --now auditd
 mkdir -p /var/lib/kubelet/seccomp/profiles /etc/apparmor.d /opt/cks/logs
-install -d -m 0755 /var/lib/cka/volumes/local-data
 cp /opt/cks/policies/04-seccomp-deny-chmod.json /var/lib/kubelet/seccomp/profiles/cks-deny-chmod.json
 cp /opt/cks/policies/05-apparmor-profile /etc/apparmor.d/cks-deny-write
 apparmor_parser -r /etc/apparmor.d/cks-deny-write
@@ -58,7 +57,7 @@ systemctl enable --now falco-modern-bpf.service
 systemctl is-active --quiet falco-modern-bpf.service
 command -v falco
 falco --version
-# Helm CLI on the control-plane node for CKA exercises.
+# Helm CLI on the control-plane node for CKS add-on exercises.
 if [[ $(hostname -s) == k8s-control-1 ]]; then
   HELM_VERSION=v3.19.0
   HELM_SHA256=a7f81ce08007091b86d8bd696eb4d86b8d0f2e1b9f6c714be62f82f96a594496
@@ -79,6 +78,19 @@ printf '%s\n' 'deb [signed-by=/usr/share/keyrings/trivy.gpg] https://aquasecurit
 apt-get update
 apt-get install -y trivy
 trivy --version
+# Install the Kubernetes bom utility for SBOM exercises.
+if [[ $(hostname -s) == k8s-control-1 ]]; then
+  BOM_VERSION=v0.6.0
+  BOM_ARCH=amd64
+  [[ $(uname -m) == aarch64 ]] && BOM_ARCH=arm64
+  if curl --retry 3 -fsSLo "/tmp/bom-${BOM_ARCH}-linux" "https://github.com/kubernetes-sigs/bom/releases/download/${BOM_VERSION}/bom-${BOM_ARCH}-linux"; then
+    install -m 0755 "/tmp/bom-${BOM_ARCH}-linux" /usr/local/bin/bom
+    bom version
+  else
+    echo 'WARNING: bom could not be installed; the SBOM exercise remains available manually.' >&2
+  fi
+  rm -f "/tmp/bom-${BOM_ARCH}-linux"
+fi
 # Install Cosign
 curl -fsSL https://github.com/sigstore/cosign/releases/download/v3.1.4/cosign-linux-amd64 -o /usr/local/bin/cosign
 chmod 755 /usr/local/bin/cosign
