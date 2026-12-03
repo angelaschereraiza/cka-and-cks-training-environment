@@ -16,6 +16,13 @@ check() {
 }
 
 check "CKS exam task file is installed" test -s /opt/cks/exercises/CKS-EXAM-LAB.md
+check "CKA exam task file is installed" test -s /opt/cka/exercises/CKA-EXAM-LAB.md
+check "CKA training namespaces and workloads exist" bash -c '
+  kubectl -n cka-architecture get serviceaccount/report-reader >/dev/null &&
+  kubectl -n cka-troubleshooting get deployment/checkout >/dev/null &&
+  kubectl -n cka-networking get deployment/web deployment/client &&
+  kubectl -n cka-networking get service/web
+'
 check "Node 1 and Node 2 are labeled for CKS exercises" bash -c '
   kubectl get node k8s-worker-1 -o jsonpath="{.metadata.labels.cks\.lab/zone}" | grep -qx west &&
   kubectl get node k8s-worker-2 -o jsonpath="{.metadata.labels.cks\.lab/zone}" | grep -qx east

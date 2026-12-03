@@ -1,4 +1,4 @@
-# CKS training environment
+# CKA and CKS training environment
 
 Terraform provisions three Ubuntu 24.04 nodes (one control plane, two workers) with containerd, kubeadm, Cilium, AppArmor, Seccomp, Falco (modern eBPF), auditd and CKS training resources.
 
@@ -8,6 +8,7 @@ Terraform provisions three Ubuntu 24.04 nodes (one control plane, two workers) w
 - `cloud-init.yaml`: minimal SSH user and basic node configuration only.
 - `bootstrap-cluster.sh`: transfers the local repository sources over SSH, installs node tools, initializes Kubernetes, joins workers, installs Cilium and starts the training provisioning service.
 - `scripts/`: node installation and lab provisioning scripts.
+- `cka/`: CKA exercise book and isolated Kubernetes fixtures for the three targeted exam domains.
 - `cks/`: editable CKS manifests, fixtures and policies. These are copied to `/opt/cks` on all nodes and reapplied first boot.
 - `systemd/`: training provisioning service, started explicitly after all nodes are Ready. It is not enabled at boot to avoid resetting exercises on reboot.
 
@@ -47,6 +48,18 @@ Run the baseline verifier at any time:
 ```bash
 sudo /usr/local/sbin/cks-verify.sh
 ```
+
+## CKA exam exercises
+
+Additional CKA practice is provided for the three exam areas that need the most practice: Cluster Architecture, Installation and Configuration; Troubleshooting; and Services and Networking. The task book and isolated training resources are installed under `/opt/cka` during first boot.
+
+Start the task book with:
+
+```bash
+cat /opt/cka/exercises/CKA-EXAM-LAB.md
+```
+
+The troubleshooting and networking workloads are intentionally misconfigured. They are isolated in their own Namespaces; the architecture exercises use the existing control plane and should be performed carefully. The CKS baseline verifier also checks that the CKA exercise resources are present.
 
 Node installation logs: `/var/log/cks-provision.log`. Lab provisioning: `sudo journalctl -u cks-lab.service -b`. Check Falco with `sudo systemctl status falco-modern-bpf`.
 

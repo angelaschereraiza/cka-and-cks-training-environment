@@ -67,7 +67,7 @@ for entry in "$CONTROL:$CONTROL_PRIVATE_IP" "$WORKER1:$WORKER1_PRIVATE_IP" "$WOR
   echo "Waiting for cloud-init: $host"
   root "$host" 'cloud-init status --wait'
   echo "Uploading lab sources: $host"
-  tar -C "$REPO_DIR" -czf - cks | run "$host" 'sudo -n tar --no-same-owner -xzf - -C /opt'
+  tar -C "$REPO_DIR" -czf - cks cka | run "$host" 'sudo -n tar --no-same-owner -xzf - -C /opt'
   for script in "$REPO_DIR"/scripts/*.sh; do
     filename=$(basename "$script")
     run "$host" "sudo -n tee /usr/local/sbin/$filename >/dev/null" < "$script"

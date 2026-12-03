@@ -6,10 +6,13 @@ until kubectl --request-timeout=5s get nodes >/dev/null 2>&1; do sleep 10; done
 until kubectl -n kube-system get ds cilium >/dev/null 2>&1; do sleep 10; done
 kubectl -n kube-system rollout status ds/cilium --timeout=10m
 kubectl apply -f /opt/cks/manifests/
+kubectl apply -f /opt/cka/manifests/
 kubectl label nodes k8s-worker-1 cks.lab/zone=west --overwrite
 kubectl label nodes k8s-worker-2 cks.lab/zone=east --overwrite
 
 # Prepare exam-style course files and the static-analysis fixtures.
+install -d -m 0755 /opt/cka/exercises /opt/course/cka
+cp /opt/cka/exercises/CKA-EXAM-LAB.md /opt/cka/exercises/README.md
 install -d -m 0755 /opt/course/{1,2,3,16}
 install -d -m 0755 /opt/course/2/files
 cp /opt/cks/exercises/CKS-EXAM-LAB.md /opt/cks/exercises/README.md
