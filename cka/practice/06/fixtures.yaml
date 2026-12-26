@@ -1,0 +1,25 @@
+---
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: cka-06
+  labels:
+    cka-training/lab: '06'
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: release-web
+  namespace: cka-06
+spec:
+  replicas: 3
+  selector:
+    matchLabels: &id001
+      app: release-web
+  template:
+    metadata:
+      labels: *id001
+    spec:
+      containers:
+      - name: release-web
+        image: nginx:1.27-alpine

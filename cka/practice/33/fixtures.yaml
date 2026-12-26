@@ -1,0 +1,41 @@
+---
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: cka-33
+  labels:
+    cka-training/lab: '33'
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: portal
+  namespace: cka-33
+spec:
+  replicas: 2
+  selector:
+    matchLabels: &id001
+      app: portal
+  template:
+    metadata:
+      labels: *id001
+    spec:
+      containers:
+      - name: web
+        image: nginx:1.27-alpine
+        ports:
+        - name: http
+          containerPort: 80
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: portal
+  namespace: cka-33
+spec:
+  selector:
+    app: portal
+  ports:
+  - name: http
+    port: 80
+    targetPort: 8080

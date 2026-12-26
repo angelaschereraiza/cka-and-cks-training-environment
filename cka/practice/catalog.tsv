@@ -1,0 +1,34 @@
+01	Easy	cluster	cka-01	-	Pods and labels
+02	Medium	cluster	cka-02	-	Multiple containers and shared volume
+03	Easy	cluster	cka-03	-	Configuration and credentials
+04	Medium	cluster	cka-04	-	Least-privilege RBAC
+05	Medium	cluster	cka-05	-	Ingress traffic isolation
+06	Easy	cluster	cka-06	-	Rolling update and rollback
+07	Medium	cluster	cka-07	-	Stateful workload
+08	Easy	disruptive	cka-08	-	Node maintenance and disruption
+09	Hard	manual	-	-	Kubeadm upgrade across nodes
+10	Easy	cluster	cka-10	-	Kubelet-managed static Pod
+11	Hard	cluster	cka-11	-	Multi-layer cluster troubleshooting
+12	Medium	cluster	cka-12	pv/cka-12-records	Static persistent storage
+13	Medium	cluster	cka-13	-	Helm installation and upgrade
+14	Medium	cluster	cka-14	-	Kustomize overlays
+15	Medium	addon	cka-15	-	Gateway API routing
+16	Medium	addon	cka-16	-	CPU-based autoscaling
+17	Medium	cluster	cka-17	-	Debugging a running Pod
+18	Medium	manual	-	-	CRI adapter setup (supplemental)
+19	Medium	addon	cka-19	-	Ingress routing
+20	Medium	cluster	cka-20	-	Pod Security admission
+21	Medium	cluster	cka-21	-	Jobs and CronJobs
+22	Medium	cluster	cka-22	priorityclass/cka-22-batch,priorityclass/cka-22-urgent	Pod priorities and scheduling
+23	Hard	cluster	cka-23	-	Resource requests, limits and scheduling pressure
+24	Medium	cluster	cka-24	priorityclass/cka-24-important	Change workload priorities
+25	Hard	cluster	cka-25	pv/cka-25-node1,pv/cka-25-node2,storageclass/cka-25-wffc	Topology-aware volume binding
+26	Hard	manual	-	-	CRI-dockerd installation and diagnostics (supplemental)
+27	Hard	manual	-	-	Install Calico using the Tigera Operator
+28	Hard	cluster	cka-28-front,cka-28-back,cka-28-db	-	Cross-namespace ingress and egress controls
+29	Hard	cluster	cka-29	-	Diagnose etcd connectivity
+30	Hard	cluster	cka-30	-	Repair TLS web-service configuration (supplemental)
+31	Hard	addon	cka-31	-	GitOps application delivery with Argo CD (supplemental)
+32	Medium	cluster	cka-32	-	Service endpoint troubleshooting
+33	Medium	cluster	cka-33	-	Named ports and NodePort Services
+34	Medium	cluster	cka-34	crd/trainingwidgets.cka.training	API discovery and custom resources

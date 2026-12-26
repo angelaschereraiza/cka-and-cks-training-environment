@@ -1,0 +1,417 @@
+[
+  {
+    "id": "01",
+    "title": "Pods and labels",
+    "domain": "Workloads & Scheduling",
+    "difficulty": "Easy",
+    "minutes": 10,
+    "mode": "cluster",
+    "namespaces": [
+      "cka-01"
+    ],
+    "cluster_cleanup": []
+  },
+  {
+    "id": "02",
+    "title": "Multiple containers and shared volume",
+    "domain": "Workloads & Scheduling",
+    "difficulty": "Medium",
+    "minutes": 15,
+    "mode": "cluster",
+    "namespaces": [
+      "cka-02"
+    ],
+    "cluster_cleanup": []
+  },
+  {
+    "id": "03",
+    "title": "Configuration and credentials",
+    "domain": "Workloads & Scheduling",
+    "difficulty": "Easy",
+    "minutes": 10,
+    "mode": "cluster",
+    "namespaces": [
+      "cka-03"
+    ],
+    "cluster_cleanup": []
+  },
+  {
+    "id": "04",
+    "title": "Least-privilege RBAC",
+    "domain": "Cluster Architecture",
+    "difficulty": "Medium",
+    "minutes": 15,
+    "mode": "cluster",
+    "namespaces": [
+      "cka-04"
+    ],
+    "cluster_cleanup": []
+  },
+  {
+    "id": "05",
+    "title": "Ingress traffic isolation",
+    "domain": "Services & Networking",
+    "difficulty": "Medium",
+    "minutes": 20,
+    "mode": "cluster",
+    "namespaces": [
+      "cka-05"
+    ],
+    "cluster_cleanup": []
+  },
+  {
+    "id": "06",
+    "title": "Rolling update and rollback",
+    "domain": "Workloads & Scheduling",
+    "difficulty": "Easy",
+    "minutes": 10,
+    "mode": "cluster",
+    "namespaces": [
+      "cka-06"
+    ],
+    "cluster_cleanup": []
+  },
+  {
+    "id": "07",
+    "title": "Stateful workload",
+    "domain": "Workloads & Scheduling",
+    "difficulty": "Medium",
+    "minutes": 15,
+    "mode": "cluster",
+    "namespaces": [
+      "cka-07"
+    ],
+    "cluster_cleanup": []
+  },
+  {
+    "id": "08",
+    "title": "Node maintenance and disruption",
+    "domain": "Cluster Architecture",
+    "difficulty": "Easy",
+    "minutes": 10,
+    "mode": "disruptive",
+    "namespaces": [
+      "cka-08"
+    ],
+    "cluster_cleanup": []
+  },
+  {
+    "id": "09",
+    "title": "Kubeadm upgrade across nodes",
+    "domain": "Cluster Architecture",
+    "difficulty": "Hard",
+    "minutes": 25,
+    "mode": "manual",
+    "namespaces": [],
+    "cluster_cleanup": []
+  },
+  {
+    "id": "10",
+    "title": "Kubelet-managed static Pod",
+    "domain": "Workloads & Scheduling",
+    "difficulty": "Easy",
+    "minutes": 10,
+    "mode": "cluster",
+    "namespaces": [
+      "cka-10"
+    ],
+    "cluster_cleanup": []
+  },
+  {
+    "id": "11",
+    "title": "Multi-layer cluster troubleshooting",
+    "domain": "Troubleshooting",
+    "difficulty": "Hard",
+    "minutes": 25,
+    "mode": "cluster",
+    "namespaces": [
+      "cka-11"
+    ],
+    "cluster_cleanup": []
+  },
+  {
+    "id": "12",
+    "title": "Static persistent storage",
+    "domain": "Storage",
+    "difficulty": "Medium",
+    "minutes": 15,
+    "mode": "cluster",
+    "namespaces": [
+      "cka-12"
+    ],
+    "cluster_cleanup": [
+      "pv/cka-12-records"
+    ]
+  },
+  {
+    "id": "13",
+    "title": "Helm installation and upgrade",
+    "domain": "Cluster Architecture",
+    "difficulty": "Medium",
+    "minutes": 15,
+    "mode": "cluster",
+    "namespaces": [
+      "cka-13"
+    ],
+    "cluster_cleanup": []
+  },
+  {
+    "id": "14",
+    "title": "Kustomize overlays",
+    "domain": "Cluster Architecture",
+    "difficulty": "Medium",
+    "minutes": 15,
+    "mode": "cluster",
+    "namespaces": [
+      "cka-14"
+    ],
+    "cluster_cleanup": []
+  },
+  {
+    "id": "15",
+    "title": "Gateway API routing",
+    "domain": "Services & Networking",
+    "difficulty": "Medium",
+    "minutes": 20,
+    "mode": "addon",
+    "namespaces": [
+      "cka-15"
+    ],
+    "cluster_cleanup": []
+  },
+  {
+    "id": "16",
+    "title": "CPU-based autoscaling",
+    "domain": "Workloads & Scheduling",
+    "difficulty": "Medium",
+    "minutes": 15,
+    "mode": "addon",
+    "namespaces": [
+      "cka-16"
+    ],
+    "cluster_cleanup": []
+  },
+  {
+    "id": "17",
+    "title": "Debugging a running Pod",
+    "domain": "Troubleshooting",
+    "difficulty": "Medium",
+    "minutes": 15,
+    "mode": "cluster",
+    "namespaces": [
+      "cka-17"
+    ],
+    "cluster_cleanup": []
+  },
+  {
+    "id": "18",
+    "title": "CRI adapter setup (supplemental)",
+    "domain": "Cluster Architecture",
+    "difficulty": "Medium",
+    "minutes": 15,
+    "mode": "manual",
+    "namespaces": [],
+    "cluster_cleanup": []
+  },
+  {
+    "id": "19",
+    "title": "Ingress routing",
+    "domain": "Services & Networking",
+    "difficulty": "Medium",
+    "minutes": 15,
+    "mode": "addon",
+    "namespaces": [
+      "cka-19"
+    ],
+    "cluster_cleanup": []
+  },
+  {
+    "id": "20",
+    "title": "Pod Security admission",
+    "domain": "Workloads & Scheduling",
+    "difficulty": "Medium",
+    "minutes": 15,
+    "mode": "cluster",
+    "namespaces": [
+      "cka-20"
+    ],
+    "cluster_cleanup": []
+  },
+  {
+    "id": "21",
+    "title": "Jobs and CronJobs",
+    "domain": "Workloads & Scheduling",
+    "difficulty": "Medium",
+    "minutes": 15,
+    "mode": "cluster",
+    "namespaces": [
+      "cka-21"
+    ],
+    "cluster_cleanup": []
+  },
+  {
+    "id": "22",
+    "title": "Pod priorities and scheduling",
+    "domain": "Workloads & Scheduling",
+    "difficulty": "Medium",
+    "minutes": 15,
+    "mode": "cluster",
+    "namespaces": [
+      "cka-22"
+    ],
+    "cluster_cleanup": [
+      "priorityclass/cka-22-batch",
+      "priorityclass/cka-22-urgent"
+    ]
+  },
+  {
+    "id": "23",
+    "title": "Resource requests, limits and scheduling pressure",
+    "domain": "Workloads & Scheduling",
+    "difficulty": "Hard",
+    "minutes": 20,
+    "mode": "cluster",
+    "namespaces": [
+      "cka-23"
+    ],
+    "cluster_cleanup": []
+  },
+  {
+    "id": "24",
+    "title": "Change workload priorities",
+    "domain": "Workloads & Scheduling",
+    "difficulty": "Medium",
+    "minutes": 15,
+    "mode": "cluster",
+    "namespaces": [
+      "cka-24"
+    ],
+    "cluster_cleanup": [
+      "priorityclass/cka-24-important"
+    ]
+  },
+  {
+    "id": "25",
+    "title": "Topology-aware volume binding",
+    "domain": "Storage",
+    "difficulty": "Hard",
+    "minutes": 20,
+    "mode": "cluster",
+    "namespaces": [
+      "cka-25"
+    ],
+    "cluster_cleanup": [
+      "pv/cka-25-node1",
+      "pv/cka-25-node2",
+      "storageclass/cka-25-wffc"
+    ]
+  },
+  {
+    "id": "26",
+    "title": "CRI-dockerd installation and diagnostics (supplemental)",
+    "domain": "Cluster Architecture",
+    "difficulty": "Hard",
+    "minutes": 30,
+    "mode": "manual",
+    "namespaces": [],
+    "cluster_cleanup": []
+  },
+  {
+    "id": "27",
+    "title": "Install Calico using the Tigera Operator",
+    "domain": "Cluster Architecture",
+    "difficulty": "Hard",
+    "minutes": 30,
+    "mode": "manual",
+    "namespaces": [],
+    "cluster_cleanup": []
+  },
+  {
+    "id": "28",
+    "title": "Cross-namespace ingress and egress controls",
+    "domain": "Services & Networking",
+    "difficulty": "Hard",
+    "minutes": 25,
+    "mode": "cluster",
+    "namespaces": [
+      "cka-28-front",
+      "cka-28-back",
+      "cka-28-db"
+    ],
+    "cluster_cleanup": []
+  },
+  {
+    "id": "29",
+    "title": "Diagnose etcd connectivity",
+    "domain": "Troubleshooting",
+    "difficulty": "Hard",
+    "minutes": 20,
+    "mode": "cluster",
+    "namespaces": [
+      "cka-29"
+    ],
+    "cluster_cleanup": []
+  },
+  {
+    "id": "30",
+    "title": "Repair TLS web-service configuration (supplemental)",
+    "domain": "Supplemental",
+    "difficulty": "Hard",
+    "minutes": 20,
+    "mode": "cluster",
+    "namespaces": [
+      "cka-30"
+    ],
+    "cluster_cleanup": []
+  },
+  {
+    "id": "31",
+    "title": "GitOps application delivery with Argo CD (supplemental)",
+    "domain": "Cluster Architecture",
+    "difficulty": "Hard",
+    "minutes": 25,
+    "mode": "addon",
+    "namespaces": [
+      "cka-31"
+    ],
+    "cluster_cleanup": []
+  },
+  {
+    "id": "32",
+    "title": "Service endpoint troubleshooting",
+    "domain": "Services & Networking",
+    "difficulty": "Medium",
+    "minutes": 15,
+    "mode": "cluster",
+    "namespaces": [
+      "cka-32"
+    ],
+    "cluster_cleanup": []
+  },
+  {
+    "id": "33",
+    "title": "Named ports and NodePort Services",
+    "domain": "Services & Networking",
+    "difficulty": "Medium",
+    "minutes": 15,
+    "mode": "cluster",
+    "namespaces": [
+      "cka-33"
+    ],
+    "cluster_cleanup": []
+  },
+  {
+    "id": "34",
+    "title": "API discovery and custom resources",
+    "domain": "Cluster Architecture",
+    "difficulty": "Medium",
+    "minutes": 15,
+    "mode": "cluster",
+    "namespaces": [
+      "cka-34"
+    ],
+    "cluster_cleanup": [
+      "crd/trainingwidgets.cka.training"
+    ]
+  }
+]

@@ -1,0 +1,43 @@
+---
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: cka-16
+  labels:
+    cka-training/lab: '16'
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: web
+  namespace: cka-16
+spec:
+  replicas: 1
+  selector:
+    matchLabels: &id001
+      app: web
+  template:
+    metadata:
+      labels: *id001
+    spec:
+      containers:
+      - name: web
+        image: registry.k8s.io/hpa-example:latest
+        resources:
+          requests:
+            cpu: 100m
+          limits:
+            cpu: 500m
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: web
+  namespace: cka-16
+spec:
+  selector:
+    app: web
+  ports:
+  - name: http
+    port: 80
+    targetPort: 80

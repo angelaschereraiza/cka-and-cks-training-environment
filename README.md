@@ -8,7 +8,7 @@ Terraform provisions three Ubuntu 24.04 nodes (one control plane, two workers) w
 - `cloud-init.yaml`: minimal SSH user and basic node configuration only.
 - `bootstrap-cluster.sh`: transfers the local repository sources over SSH, installs node tools, initializes Kubernetes, joins workers, installs Cilium and starts the training provisioning service.
 - `scripts/`: node installation and lab provisioning scripts.
-- `cka/`: CKA exercise book and isolated Kubernetes fixtures for the three targeted exam domains.
+- `cka/`: Legacy CKA exercise book plus 34 guided English practice labs across all exam domains.
 - `cks/`: editable CKS manifests, fixtures and policies. These are copied to `/opt/cks` on all nodes and reapplied first boot.
 - `systemd/`: training provisioning service, started explicitly after all nodes are Ready. It is not enabled at boot to avoid resetting exercises on reboot.
 
@@ -49,7 +49,26 @@ Run the baseline verifier at any time:
 sudo /usr/local/sbin/cks-verify.sh
 ```
 
-## CKA exam exercises
+## CKA guided practice
+
+The new topic-mapped practice catalog contains 34 exercises (including all 10 Hard topics) with English prompts, isolated starting fixtures and evidence requirements. It complements the original three exercises below. Fixtures are prepared on demand, not automatically solved during bootstrap.
+
+On the control plane, as `student`:
+
+```bash
+cka-lab.sh list
+cka-lab.sh prepare 01
+cka-lab.sh task 01
+cka-lab.sh cleanup 01
+```
+
+Use `cka-lab.sh reset 01` only when you want to delete the designated practice resources and working files and start the lab again. Prompts are stored in `/opt/cka/practice/01/TASK.md`. The local working files are in `~/cka-practice/01/files`. Manual, disruptive and add-on labs have requirements described in each task; Calico is intentionally isolated from the existing Cilium cluster.
+
+See [the full catalog](cka/practice/README.md) and [optional component requirements](cka/practice/ADDONS.md). No answer solutions are preloaded.
+
+For already provisioned servers, review `terraform plan` and apply to upload the new sources and helper; this does not require restarting the CKS lab service. Existing node changes are not undone by the practice helper.
+
+## Original CKA exam exercises
 
 Additional CKA practice is provided for the three exam areas that need the most practice: Cluster Architecture, Installation and Configuration; Troubleshooting; and Services and Networking. The task book and isolated training resources are installed under `/opt/cka` during first boot.
 

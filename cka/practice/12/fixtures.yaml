@@ -1,0 +1,32 @@
+---
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: cka-12
+  labels:
+    cka-training/lab: '12'
+---
+apiVersion: v1
+kind: PersistentVolume
+metadata:
+  name: cka-12-records
+  labels:
+    cka-training/lab: '12'
+spec:
+  capacity:
+    storage: 500Mi
+  accessModes:
+  - ReadWriteOnce
+  persistentVolumeReclaimPolicy: Retain
+  storageClassName: cka-12-static
+  hostPath:
+    path: /var/tmp/cka-12-records
+    type: DirectoryOrCreate
+  nodeAffinity:
+    required:
+      nodeSelectorTerms:
+      - matchExpressions:
+        - key: kubernetes.io/hostname
+          operator: In
+          values:
+          - k8s-worker-1

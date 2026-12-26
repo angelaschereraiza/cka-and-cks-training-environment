@@ -17,6 +17,10 @@ check() {
 
 check "CKS exam task file is installed" test -s /opt/cks/exercises/CKS-EXAM-LAB.md
 check "CKA exam task file is installed" test -s /opt/cka/exercises/CKA-EXAM-LAB.md
+check "CKA guided practice catalog and helper are installed" bash -c '
+  test -x /usr/local/sbin/cka-lab.sh &&
+  test "$(wc -l < /opt/cka/practice/catalog.tsv)" -eq 34
+'
 check "CKA training namespaces and workloads exist" bash -c '
   kubectl -n cka-architecture get serviceaccount/report-reader >/dev/null &&
   kubectl -n cka-troubleshooting get deployment/checkout >/dev/null &&

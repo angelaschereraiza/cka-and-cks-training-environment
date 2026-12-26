@@ -87,6 +87,7 @@ resource "terraform_data" "cluster_bootstrap" {
     [filesha256("${path.module}/bootstrap-cluster.sh")],
     [for file_path in sort(tolist(setunion(
       fileset(path.module, "cks/**"),
+      fileset(path.module, "cka/**"),
       fileset(path.module, "scripts/**"),
       fileset(path.module, "systemd/**")
     ))) : "${file_path}:${filesha256("${path.module}/${file_path}")}"]

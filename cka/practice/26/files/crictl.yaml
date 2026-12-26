@@ -1,0 +1,3 @@
+runtime-endpoint: unix:///run/cri-docker-wrong.sock
+image-endpoint: unix:///run/cri-docker-wrong.sock
+timeout: 10

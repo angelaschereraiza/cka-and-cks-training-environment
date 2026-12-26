@@ -1,0 +1,7 @@
+---
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: cka-14
+  labels:
+    cka-training/lab: '14'

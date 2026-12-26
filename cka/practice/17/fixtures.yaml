@@ -1,0 +1,17 @@
+---
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: cka-17
+  labels:
+    cka-training/lab: '17'
+---
+apiVersion: v1
+kind: Pod
+metadata:
+  name: minimal-web
+  namespace: cka-17
+spec:
+  containers:
+  - name: web
+    image: nginx:1.27-alpine

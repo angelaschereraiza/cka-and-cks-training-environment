@@ -1,0 +1,44 @@
+---
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: cka-34
+  labels:
+    cka-training/lab: '34'
+---
+apiVersion: apiextensions.k8s.io/v1
+kind: CustomResourceDefinition
+metadata:
+  name: trainingwidgets.cka.training
+  labels:
+    cka-training/lab: '34'
+spec:
+  group: cka.training
+  scope: Namespaced
+  names:
+    plural: trainingwidgets
+    singular: trainingwidget
+    kind: TrainingWidget
+    shortNames:
+    - tw
+  versions:
+  - name: v1
+    served: true
+    storage: true
+    schema:
+      openAPIV3Schema:
+        type: object
+        properties:
+          spec:
+            type: object
+            required:
+            - replicas
+            properties:
+              replicas:
+                type: integer
+                minimum: 1
+              flavor:
+                type: string
+                enum:
+                - small
+                - large
