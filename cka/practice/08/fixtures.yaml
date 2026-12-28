@@ -4,7 +4,7 @@ kind: Namespace
 metadata:
   name: cka-08
   labels:
-    cka-training/lab: 08
+    cka-training/lab: '08'
 ---
 apiVersion: apps/v1
 kind: Deployment
