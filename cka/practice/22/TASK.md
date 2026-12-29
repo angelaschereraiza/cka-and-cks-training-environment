@@ -1,17 +1,14 @@
-# Lab 22: Pod priorities and scheduling
+# Lab 22: PriorityClass
 
 **Difficulty:** Medium | **Domain:** Workloads & Scheduling | **Time target:** 15 min
 
-**Environment:** cluster. Run `cka-lab.sh prepare 22` on the control plane. Work in the namespace(s) cka-22.
+Run `cka-lab.sh prepare 22` before starting the timer. Work in `~/cka-practice/22/files`.
+Namespace(s): exercise-22.
 
 ## Task
 
-1. Create two non-default PriorityClasses cka-22-batch (value 1000) and cka-22-urgent (value 10000). The urgent class must not preempt other Pods.
-2. Run two busybox Pods, assigning the corresponding classes. Observe the resolved numeric priority and preemption policy.
-3. Explain the effect on ordering when both Pods are pending.
+In exercise-22, create PriorityClass `high-priority` value 1000 and PreemptLowerPriority, and `low-priority` value 10 and Never. Create Pod critical-app (nginx:1.28) using high-priority and background-job (busybox:1.37, sleep 3600) using low-priority. Verify priority values and class names. Optional: investigate scheduling/preemption under resource pressure; draining itself is eviction, not preemption. Clean up both classes before exercise 24.
 
 ## Evidence to submit
 
-- PriorityClass manifests and Pod priority/preemption fields.
-
-Submit the commands or manifests you used and the requested evidence. Do not include private keys, tokens or secret values.
+Show the commands/manifests and evidence for each requested check. Do not share Secret values, private keys or tokens.

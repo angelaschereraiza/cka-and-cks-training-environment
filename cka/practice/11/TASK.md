@@ -1,21 +1,24 @@
-# Lab 11: Multi-layer cluster troubleshooting
+# Lab 11: Troubleshoot Cluster Components
 
 **Difficulty:** Hard | **Domain:** Troubleshooting | **Time target:** 25 min
 
-**Environment:** cluster. Run `cka-lab.sh prepare 11` on the control plane. Work in the namespace(s) cka-11.
-
-The scheduler file is staged from the real control-plane manifest during prepare when readable; otherwise the included representative excerpt is used. Never copy the excerpt into the live static manifest directory.
+Run `cka-lab.sh prepare 11` before starting the timer. Work in `~/cka-practice/11/files`.
+Namespace(s): exercise-11. Use the disposable CKA training profile only.
 
 ## Task
 
-1. Deployment orders must serve HTTP with two Ready replicas; Deployment relay must serve HTTP with one Ready replica. Both are currently broken in different ways.
-2. Service orders and Service relay should provide working HTTP endpoints. Fix all causes without changing resource names, requested replica counts or the existing service ports.
-3. Diagnose why the control-plane scheduler configuration staged at FILES/scheduler.yaml is invalid compared with the live scheduler. Repair the staged file only, and explain the effect the fault would have on scheduling.
-4. Inspect kubelet health, node status, system Pods, API readiness and certificate expiration. Record findings without altering the running control plane.
-5. From the existing client, demonstrate both HTTP services work.
+Work on this disposable kubeadm cluster, not a production cluster.
+
+A. On k8s-worker-1 stop kubelet, observe the node transition out of Ready, inspect service logs, get kubelet running again and verify Ready.
+
+B. A DNS fault is staged in the live CoreDNS configuration. Use a temporary BusyBox Pod in exercise-11 to investigate service resolution. Inspect CoreDNS Pods/logs, ConfigMap and kube-dns endpoints; restore correct DNS and prove service name resolution.
+
+C. Inspect kube-proxy placement, logs, ConfigMap and node packet-filter rules; record any anomalies without inventing faults.
+
+D. Locate the live API server audit policy and log path. Find an authentication failure and an RBAC-denied request in the audit log, correlating identity, operation and result.
+
+Finish with all nodes Ready and healthy API/DNS. Never share credentials or complete audit log contents. A recovery command is available outside the timed task.
 
 ## Evidence to submit
 
-- Diagnosis by symptom, corrected manifests or commands, rollout readiness, endpoint and HTTP proof, corrected staged file and system checks.
-
-Submit the commands or manifests you used and the requested evidence. Do not include private keys, tokens or secret values.
+Show the commands/manifests and evidence for each requested check. Do not share Secret values, private keys or tokens.

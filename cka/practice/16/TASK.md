@@ -1,19 +1,14 @@
-# Lab 16: CPU-based autoscaling
+# Lab 16: Horizontal Pod Autoscaler
 
 **Difficulty:** Medium | **Domain:** Workloads & Scheduling | **Time target:** 15 min
 
-**Environment:** addon. Run `cka-lab.sh prepare 16` on the control plane. Work in the namespace(s) cka-16.
-
-Requires metrics-server; see ADDONS.md. The hpa-example image generates CPU load per request. If capacity prevents scale-up, document actual metrics and scheduling constraint.
+Run `cka-lab.sh prepare 16` before starting the timer. Work in `~/cka-practice/16/files`.
+Namespace(s): exercise-16.
 
 ## Task
 
-1. Confirm the resource metrics API is operational. Set CPU requests on the existing Deployment if required.
-2. Create HPA web with minimum 1, maximum 5 replicas and CPU target 50% utilization.
-3. Generate HTTP load using a temporary Pod, observe HPA targets and at least one scale-up, then stop load. Explain why CPU requests affect utilization.
+Create namespace `exercise-16`. Confirm Metrics Server works. Create Deployment `load-app`, 1 replica, image registry.k8s.io/hpa-example (or nginx:1.27), CPU request 50m and limit 100m. Expose via ClusterIP `load-svc` port 80. Configure HPA for load-app, minimum 1, maximum 5, CPU average utilization 50%. Inspect the target metric structure; generate load until scale-up occurs, stop load and observe scale-down (allow the stabilization interval).
 
 ## Evidence to submit
 
-- HPA conditions and target, metrics output, scale-up observation and load cleanup.
-
-Submit the commands or manifests you used and the requested evidence. Do not include private keys, tokens or secret values.
+Show the commands/manifests and evidence for each requested check. Do not share Secret values, private keys or tokens.

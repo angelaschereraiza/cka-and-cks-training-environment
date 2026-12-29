@@ -24,7 +24,7 @@ The local checkout is the source of truth. No GitHub credentials, public reposit
 
 ## CKS exam exercises
 
-All 17 exam-style scenarios are prepared automatically during first boot and copied to `/opt/cks/exercises/CKS-EXAM-LAB.md`.
+With `training_profile = "both"`, all 17 CKS scenarios are prepared automatically during first boot and copied to `/opt/cks/exercises/CKS-EXAM-LAB.md`.
 
 The cluster is also prepared with intentionally incomplete or insecure resources for:
 
@@ -51,22 +51,28 @@ sudo /usr/local/sbin/cks-verify.sh
 
 ## CKA guided practice
 
-The new topic-mapped practice catalog contains 34 exercises (including all 10 Hard topics) with English prompts, isolated starting fixtures and evidence requirements. It complements the original three exercises below. Fixtures are prepared on demand, not automatically solved during bootstrap.
-
-On the control plane, as `student`:
+The default `training_profile = "cka"` creates the original three-node kubeadm/Cilium environment without the unrelated CKS workloads. All 34 public upstream practice exercises (all 10 Hard) are aligned with the original names, values and tasks. Prerequisites are provisioned before each exercise, not during the timed task.
 
 ```bash
 cka-lab.sh list
-cka-lab.sh prepare 01
-cka-lab.sh task 01
-cka-lab.sh cleanup 01
+cka-lab.sh prepare 15
+cka-lab.sh task 15
+cd ~/cka-practice/15/files
+# Solve, verify, collect evidence.
+cka-lab.sh cleanup 15
 ```
 
-Use `cka-lab.sh reset 01` only when you want to delete the designated practice resources and working files and start the lab again. Prompts are stored in `/opt/cka/practice/01/TASK.md`. The local working files are in `~/cka-practice/01/files`. Manual, disruptive and add-on labs have requirements described in each task; Calico is intentionally isolated from the existing Cilium cluster.
+See [catalog](cka/practice/README.md), [upstream mapping](cka/practice/SOURCE-MAPPING.md) and [automatic prerequisites](cka/practice/ADDONS.md). The CKA profile leaves CKS sources available. To use CKS workloads, set `training_profile = "both"`. Do not use disruptive exercises on a mixed or production environment.
 
-See [the full catalog](cka/practice/README.md) and [optional component requirements](cka/practice/ADDONS.md). No answer solutions are preloaded.
+The supplied source archive deliberately excludes real tfvars, state, .terraform and .git. Preserve those in your existing checkout. **Replace the entire old `cka/practice` directory** with the new one, rather than merging its obsolete files. Copy the other changed source files and run `terraform plan` before applying. For an exam-like clean starting point, use a fresh CKA-only cluster; applying to existing servers updates source but does not delete existing CKS or old CKA resources.
 
-For already provisioned servers, review `terraform plan` and apply to upload the new sources and helper; this does not require restarting the CKS lab service. Existing node changes are not undone by the practice helper.
+For a script-only update of running training VMs without Terraform changes, run from your workstation:
+
+```bash
+./update-cka-practice.sh ~/.ssh/training_key CONTROL_PUBLIC_IP WORKER1_PUBLIC_IP WORKER2_PUBLIC_IP
+```
+
+It updates only practice sources and scripts, retaining your local work and existing cluster objects. This does not turn a previously mixed cluster into a clean CKA-only cluster. Use a fresh CKA profile for disruptive labs.
 
 ## Original CKA exam exercises
 
@@ -86,7 +92,7 @@ Node installation logs: `/var/log/cks-provision.log`. Lab provisioning: `sudo jo
 
 Keep your original `terraform.tfvars`, Terraform state and `.git` directory. Changes to cloud-init can cause server replacement; review the plan before applying. The migration is intended for fresh nodes (including a failed initial apply where only network/firewall were created).
 
-Changes to source files trigger the bootstrap again. It uploads source files (overwriting corresponding staged files), skips completed node installation and does not restart an already active lab service. It does not delete removed source files on existing nodes. On the control plane, `sudo systemctl restart cks-lab.service` explicitly reapplies fixtures and generates new OpenSSL training certificates; this can overwrite exercise progress and may not cleanly reset every modified Kubernetes resource. For a fully clean training environment, destroy and recreate the cluster after reviewing the plan. Changes to installed node tools or policies may also require a fresh cluster.
+Changes to source files trigger the bootstrap again. It uploads source files (overwriting corresponding staged files), skips completed node installation and does not restart an already active lab service. It replaces /opt/cka/practice entirely to avoid obsolete fixtures; it retains student workspaces and cluster objects. On the control plane, `sudo systemctl restart cks-lab.service` explicitly reapplies fixtures and generates new OpenSSL training certificates; this can overwrite exercise progress and may not cleanly reset every modified Kubernetes resource. For a fully clean training environment, destroy and recreate the cluster after reviewing the plan. Changes to installed node tools or policies may also require a fresh cluster.
 
 ## Notes
 

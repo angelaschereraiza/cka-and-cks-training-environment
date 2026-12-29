@@ -1,20 +1,14 @@
-# Lab 29: Diagnose etcd connectivity
+# Lab 29: Troubleshoot Broken Cluster (Incorrect etcd Endpoint)
 
 **Difficulty:** Hard | **Domain:** Troubleshooting | **Time target:** 20 min
 
-**Environment:** cluster. Run `cka-lab.sh prepare 29` on the control plane. Work in the namespace(s) cka-29.
-
-The fault is in a staged client profile, not the live cluster. This preserves CKS availability while still exercising the real TLS-enabled etcd endpoint.
+Run `cka-lab.sh prepare 29` before starting the timer. Work in `~/cka-practice/29/files`.
+Node/cluster access as specified below. Use the disposable CKA training profile only.
 
 ## Task
 
-1. An etcd health-check profile in FILES/etcd-health.sh is failing. Execute it with appropriate sudo privileges on k8s-control-1 and diagnose all endpoint and TLS configuration faults.
-2. Inspect the running etcd static Pod, its listen/client URLs, relevant certificate paths and live API state. Correct the staged profile to query the healthy local etcd.
-3. Show endpoint health, endpoint status and member list using authenticated TLS. Save a consistent snapshot in your workspace and verify its metadata using a compatible etcd tool.
-4. Explain how an incorrect kube-apiserver etcd endpoint would affect the API; do not modify its live manifest or restore a snapshot over live data.
+The disposable kubeadm control plane is unavailable due to an injected API server configuration fault. Investigate the kube-apiserver container logs without depending on the failed API. Compare the etcd endpoint in /etc/kubernetes/manifests/kube-apiserver.yaml with the working etcd static manifest. Repair the live API server manifest, explain the root cause and wait for the server to restart. Verify node listing, system Pods and API readiness. A last-resort recovery command is included in the lab runner, not part of the solution.
 
 ## Evidence to submit
 
-- Initial failure and diagnosis, fixed profile, actual health/status/member outputs, snapshot verification.
-
-Submit the commands or manifests you used and the requested evidence. Do not include private keys, tokens or secret values.
+Show the commands/manifests and evidence for each requested check. Do not share Secret values, private keys or tokens.

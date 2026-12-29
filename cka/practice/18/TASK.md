@@ -1,19 +1,14 @@
-# Lab 18: CRI adapter setup (supplemental)
+# Lab 18: CRI-dockerd Installation & Configuration
 
 **Difficulty:** Medium | **Domain:** Cluster Architecture | **Time target:** 15 min
 
-**Environment:** manual. Run `cka-lab.sh prepare 18` to stage any local files; follow the environment requirements below.
-
-Use a separate fresh Ubuntu VM. Docker package installations may replace containerd packages. See ADDONS.md for upstream documentation. This is supplemental implementation practice.
+Run `cka-lab.sh prepare 18` before starting the timer. Work in `~/cka-practice/18/files`.
+Node/cluster access as specified below.
 
 ## Task
 
-1. On a disposable Ubuntu host, inspect overlay/br_netfilter support and Kubernetes-related forwarding settings; configure required modules and persistent sysctls.
-2. Install Docker Engine and a compatible cri-dockerd release from the official sources. Install the systemd units and enable the socket/service.
-3. Verify Docker and the CRI socket work using crictl with an explicit endpoint. Do not join the existing Kubernetes cluster or switch its runtime.
+Supplemental runtime exercise. SSH to k8s-worker-1. Load overlay and br_netfilter and configure kernel networking parameters. Install Docker Engine, download and install the cri-dockerd binary for your architecture from Mirantis releases. Create cri-docker.service and cri-docker.socket; enable/start them and verify /run/cri-dockerd.sock. Do not switch kubelet in this exercise. Leave the primary runtime untouched. After recording evidence, disable/remove only the cri-dockerd components you installed, so exercise 26 starts without the adapter; keep Docker installed.
 
 ## Evidence to submit
 
-- Kernel/sysctl status, package/binary versions, systemd status, explicit CRI endpoint and crictl info.
-
-Submit the commands or manifests you used and the requested evidence. Do not include private keys, tokens or secret values.
+Show the commands/manifests and evidence for each requested check. Do not share Secret values, private keys or tokens.

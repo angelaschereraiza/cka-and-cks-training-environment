@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 set -Eeuo pipefail
-if (( $# != 10 )); then
+if (( $# != 10 && $# != 11 )); then
   echo "Usage: $0 SSH_KEY CONTROL_IP WORKER1_IP WORKER2_IP CONTROL_PRIVATE_IP CONTROL_MAC WORKER1_PRIVATE_IP WORKER1_MAC WORKER2_PRIVATE_IP WORKER2_MAC" >&2
   exit 2
 fi
@@ -9,6 +9,8 @@ KEY=$1; CONTROL=$2; WORKER1=$3; WORKER2=$4
 CONTROL_PRIVATE_IP=$5; CONTROL_MAC=$6
 WORKER1_PRIVATE_IP=$7; WORKER1_MAC=$8
 WORKER2_PRIVATE_IP=$9; WORKER2_MAC=${10}
+PROFILE=${11:-cka}
+[[ $PROFILE == cka || $PROFILE == both ]] || { echo "Invalid training profile"; exit 2; }
 KNOWN_HOSTS=$(mktemp)
 chmod 600 "$KNOWN_HOSTS"
 trap 'rm -f "$KNOWN_HOSTS"' EXIT
@@ -67,6 +69,7 @@ for entry in "$CONTROL:$CONTROL_PRIVATE_IP" "$WORKER1:$WORKER1_PRIVATE_IP" "$WOR
   echo "Waiting for cloud-init: $host"
   root "$host" 'cloud-init status --wait'
   echo "Uploading lab sources: $host"
+  root "$host" 'rm -rf /opt/cka/practice; install -d /opt /var/lib/cka-training'
   tar -C "$REPO_DIR" -czf - cks cka | run "$host" 'sudo -n tar --no-same-owner -xzf - -C /opt'
   for script in "$REPO_DIR"/scripts/*.sh; do
     filename=$(basename "$script")
@@ -75,6 +78,7 @@ for entry in "$CONTROL:$CONTROL_PRIVATE_IP" "$WORKER1:$WORKER1_PRIVATE_IP" "$WOR
     root "$host" "test -x /usr/local/sbin/$filename"
   done
   tar -C "$REPO_DIR/systemd" -czf - . | run "$host" 'sudo -n tar --no-same-owner -xzf - -C /etc/systemd/system'
+  root "$host" "printf '%s\n' '$PROFILE' > /var/lib/cka-training/profile"
   root "$host" 'systemctl daemon-reload'
   root "$host" "test -f /var/lib/cks-node-install.complete || /usr/local/sbin/cks-node-install.sh '$node_ip'" || { root "$host" 'tail -100 /var/log/cks-provision.log || true'; exit 1; }
   root "$host" 'command -v kubeadm && command -v crictl && systemctl is-active --quiet containerd && systemctl is-active --quiet falco-modern-bpf.service && test -f /etc/falco/falco_rules.local.yaml'
@@ -101,7 +105,12 @@ for worker in "$WORKER1" "$WORKER2"; do
 done
 root "$CONTROL" 'KUBECONFIG=/etc/kubernetes/admin.conf kubectl -n kube-system rollout status ds/cilium --timeout=10m'
 root "$CONTROL" 'KUBECONFIG=/etc/kubernetes/admin.conf kubectl wait --for=condition=Ready nodes --all --timeout=10m'
-root "$CONTROL" 'systemctl start cks-lab.service && systemctl is-active cks-lab.service'
+if [[ $PROFILE == both ]]; then
+  root "$CONTROL" 'systemctl start cks-lab.service && systemctl is-active cks-lab.service'
+else
+  root "$CONTROL" 'systemctl disable --now cks-lab.service'
+  echo "CKA profile: skipping CKS workload creation. Existing namespaces are not deleted."
+fi
 echo 'Waiting for etcd...'
 
 root "$CONTROL" '
@@ -120,5 +129,5 @@ root "$CONTROL" '
   echo "etcd health check failed" >&2
   exit 1
 '
-run "$CONTROL" 'kubectl get nodes -o wide; kubectl -n cks-falco-lab get pods -o wide; kubectl get pods -A'
-echo 'CKS cluster bootstrap completed.'
+run "$CONTROL" 'kubectl get nodes -o wide; kubectl get pods -A'
+echo 'Training cluster bootstrap completed.'

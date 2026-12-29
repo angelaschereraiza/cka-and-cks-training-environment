@@ -1,19 +1,14 @@
-# Lab 08: Node maintenance and disruption
+# Lab 08: Node Drain and Cordon
 
 **Difficulty:** Easy | **Domain:** Cluster Architecture | **Time target:** 10 min
 
-**Environment:** disruptive. Run `cka-lab.sh prepare 08` on the control plane. Work in the namespace(s) cka-08.
-
-Use only the disposable training cluster. Draining may temporarily move CKS workloads. Restore the original node schedulability even if the task fails; do not drain if other exercises are in progress.
+Run `cka-lab.sh prepare 08` before starting the timer. Work in `~/cka-practice/08/files`.
+Namespace(s): exercise-08.
 
 ## Task
 
-1. Inspect workloads on k8s-worker-1 and confirm both workers are Ready. Cordon k8s-worker-1.
-2. Drain it using appropriate options for DaemonSets and emptyDir data. Do not force-delete unmanaged Pods or bypass PodDisruptionBudgets.
-3. Verify the node is unschedulable and the lab Deployment remains Available on another node. Uncordon and confirm scheduling is enabled.
+On your training cluster, choose a worker and cordon it, verifying SchedulingDisabled. In `exercise-08`, create Deployment `drain-test` with 3 replicas of nginx:1.27 and inspect placement. Drain that worker, accounting for DaemonSets and emptyDir. Establish that non-DaemonSet workload Pods have moved off it. Uncordon the node. Scale drain-test to 6 and check placement on the restored worker. Leave both workers schedulable.
 
 ## Evidence to submit
 
-- Node status before and after, drain command, relocated Pod placement.
-
-Submit the commands or manifests you used and the requested evidence. Do not include private keys, tokens or secret values.
+Show the commands/manifests and evidence for each requested check. Do not share Secret values, private keys or tokens.

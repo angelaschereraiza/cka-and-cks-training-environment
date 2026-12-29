@@ -1,18 +1,14 @@
-# Lab 19: Ingress routing
+# Lab 19: Classic Ingress
 
 **Difficulty:** Medium | **Domain:** Services & Networking | **Time target:** 15 min
 
-**Environment:** addon. Run `cka-lab.sh prepare 19` on the control plane. Work in the namespace(s) cka-19.
-
-Requires an Ingress controller. See ADDONS.md; reuse the Traefik controller from lab 15 if installed.
+Run `cka-lab.sh prepare 19` before starting the timer. Work in `~/cka-practice/19/files`.
+Namespace(s): exercise-19.
 
 ## Task
 
-1. Using the existing web Service, create an Ingress for host portal.cka.test, path /, using a working IngressClass.
-2. Ensure the backend port is correct. Verify the controller processed the configuration and return an HTTP response for the host through the controller.
+Create namespace exercise-19. Deploy `web-app` and `api-app`, each nginx:1.28, 2 replicas. Serve HTTP on ports 80 and 8080 respectively (make the second nginx process actually listen on 8080; a declared containerPort alone does not change it). Expose ClusterIP Services web-service:80 and api-service:8080, targeting their respective listening ports. Create Ingress `app-ingress` using the existing controller/class, paths / to web-service:80 and /api to api-service:8080, default backend web-service:80. Inspect address/rules and verify path routing.
 
 ## Evidence to submit
 
-- Ingress/IngressClass and access proof using the correct Host header.
-
-Submit the commands or manifests you used and the requested evidence. Do not include private keys, tokens or secret values.
+Show the commands/manifests and evidence for each requested check. Do not share Secret values, private keys or tokens.

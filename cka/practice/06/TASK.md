@@ -1,17 +1,14 @@
-# Lab 06: Rolling update and rollback
+# Lab 06: Deployment Rolling Update and Rollback
 
 **Difficulty:** Easy | **Domain:** Workloads & Scheduling | **Time target:** 10 min
 
-**Environment:** cluster. Run `cka-lab.sh prepare 06` on the control plane. Work in the namespace(s) cka-06.
+Run `cka-lab.sh prepare 06` before starting the timer. Work in `~/cka-practice/06/files`.
+Namespace(s): exercise-06.
 
 ## Task
 
-1. Wait for Deployment release-web to be available. Update its container to nginx:1.28-alpine with a rolling strategy that permits no unavailable replicas and at most one surge.
-2. Record the rollout history and confirm all three Pods use the new image.
-3. Roll back to the previous revision and verify three available replicas with the original image.
+Create `exercise-06` and Deployment `webapp` with 3 replicas of `nginx:1.28`, RollingUpdate maxSurge=1 and maxUnavailable=0. Record the change cause. Wait for 3 Ready replicas. Update to nginx:1.29, record the cause and watch rollout. Inspect the two revisions. Restore the prior revision and establish that image nginx:1.28 is running.
 
 ## Evidence to submit
 
-- Rollout history, final available replicas, before/after images and update commands.
-
-Submit the commands or manifests you used and the requested evidence. Do not include private keys, tokens or secret values.
+Show the commands/manifests and evidence for each requested check. Do not share Secret values, private keys or tokens.

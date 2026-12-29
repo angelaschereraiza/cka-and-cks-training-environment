@@ -1,17 +1,14 @@
-# Lab 07: Stateful workload
+# Lab 07: StatefulSet Deployment
 
 **Difficulty:** Medium | **Domain:** Workloads & Scheduling | **Time target:** 15 min
 
-**Environment:** cluster. Run `cka-lab.sh prepare 07` on the control plane. Work in the namespace(s) cka-07.
+Run `cka-lab.sh prepare 07` before starting the timer. Work in `~/cka-practice/07/files`.
+Namespace(s): exercise-07.
 
 ## Task
 
-1. Create a headless Service peer-web on port 80 and a StatefulSet peer-web with 3 nginx:1.27-alpine replicas, using that Service for network identity.
-2. Each Pod must have a distinct hostname and a stable DNS record.
-3. Delete peer-web-1, wait for replacement, and verify its stable name and DNS resolution from a busybox client.
+In namespace `exercise-07`, create headless Service `mysql` (port 3306) and StatefulSet `mysql`, 3 replicas, nginx:1.28, matching app=mysql labels, governing service mysql. Give each replica its own RWO 1Gi claim via volumeClaimTemplates named `data`, mounted at /data. Use the available dynamic StorageClass. Observe ordered startup (mysql-0/1/2), PVCs and stable DNS. Write a file in mysql-1, delete it, and verify its identity and storage persist. Scale to 4 then 2. Delete StatefulSet and verify PVCs remain. (The nginx image is used only for demonstrating StatefulSet identity, not as a MySQL server.)
 
 ## Evidence to submit
 
-- StatefulSet, headless Service, Ready replicas and DNS results after replacement.
-
-Submit the commands or manifests you used and the requested evidence. Do not include private keys, tokens or secret values.
+Show the commands/manifests and evidence for each requested check. Do not share Secret values, private keys or tokens.

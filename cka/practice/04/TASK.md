@@ -1,17 +1,16 @@
-# Lab 04: Least-privilege RBAC
+# Lab 04: RBAC
 
 **Difficulty:** Medium | **Domain:** Cluster Architecture | **Time target:** 15 min
 
-**Environment:** cluster. Run `cka-lab.sh prepare 04` on the control plane. Work in the namespace(s) cka-04.
+Run `cka-lab.sh prepare 04` before starting the timer. Work in `~/cka-practice/04/files`.
+Namespace(s): exercise-04.
 
 ## Task
 
-1. Create ServiceAccount audit-agent. Grant it get, list and watch on Pods and get on Services only in cka-04.
-2. Use a namespaced Role and RoleBinding. No other permissions are required.
-3. Verify access using impersonation, including that deletion of Pods, reading Secrets and listing Pods in another namespace are denied.
+Create namespace `exercise-04` and ServiceAccount `dev-sa`. Define Role `pod-manager`: pods get/list/watch/create/delete; services get/list. Bind it to dev-sa using RoleBinding `dev-pod-access`. Prove pod listing is allowed there but not in default.
+
+Create ClusterRole `node-viewer` granting get/list nodes and ClusterRoleBinding `dev-node-access` to dev-sa. Prove this account can list nodes. Diagnose its inability to delete deployments, test deployment permissions, and list its effective namespaced permissions.
 
 ## Evidence to submit
 
-- Role/RoleBinding and authorization results for both allowed and denied requests.
-
-Submit the commands or manifests you used and the requested evidence. Do not include private keys, tokens or secret values.
+Show the commands/manifests and evidence for each requested check. Do not share Secret values, private keys or tokens.

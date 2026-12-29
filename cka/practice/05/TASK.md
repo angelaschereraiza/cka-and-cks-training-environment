@@ -1,17 +1,14 @@
-# Lab 05: Ingress traffic isolation
+# Lab 05: NetworkPolicy
 
 **Difficulty:** Medium | **Domain:** Services & Networking | **Time target:** 20 min
 
-**Environment:** cluster. Run `cka-lab.sh prepare 05` on the control plane. Work in the namespace(s) cka-05.
+Run `cka-lab.sh prepare 05` before starting the timer. Work in `~/cka-practice/05/files`.
+Namespace(s): exercise-05.
 
 ## Task
 
-1. Restrict ingress to the existing web Pod so only Pods labelled access=approved in cka-05 can reach TCP port 80.
-2. Keep web reachable for approved-client, and block random-client. Do not restrict unrelated Pods or egress.
-3. Test both paths using the existing Service.
+In `exercise-05`, inspect prepared Pods `frontend` and `attacker` (busybox:1.36) and `backend` (nginx:1.27). Verify frontend can contact backend before policy. Create NetworkPolicy `backend-policy`, selecting role=backend, allowing inbound TCP/80 exclusively from role=frontend, and permitting DNS egress to CoreDNS on UDP and TCP 53. Demonstrate frontend access by Pod IP still works, attacker access fails, and DNS remains usable.
 
 ## Evidence to submit
 
-- Policy selectors and port; successful approved HTTP request and failed unauthorized request.
-
-Submit the commands or manifests you used and the requested evidence. Do not include private keys, tokens or secret values.
+Show the commands/manifests and evidence for each requested check. Do not share Secret values, private keys or tokens.

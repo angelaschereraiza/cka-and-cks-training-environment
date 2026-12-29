@@ -1,17 +1,14 @@
-# Lab 14: Kustomize overlays
+# Lab 14: Kustomize: Base and Overlay
 
 **Difficulty:** Medium | **Domain:** Cluster Architecture | **Time target:** 15 min
 
-**Environment:** cluster. Run `cka-lab.sh prepare 14` on the control plane. Work in the namespace(s) cka-14.
+Run `cka-lab.sh prepare 14` before starting the timer. Work in `~/cka-practice/14/files`.
+Namespace(s): exercise-14.
 
 ## Task
 
-1. Complete the staged overlay FILES/overlays/prod. Keep FILES/base unchanged.
-2. For production, set the web Deployment to three replicas, image nginx:1.28-alpine and common label environment=prod; prefix resource names with prod-.
-3. Render the overlay, apply it in cka-14, inspect the resulting Deployment and Service selector.
+Create `kustomize-lab/base` with deployment.yaml, service.yaml, and kustomization.yaml, and `kustomize-lab/overlays/staging/kustomization.yaml`. Base: Deployment `app`, nginx:1.27, one replica, ClusterIP Service `app-svc` port 80. The staging overlay sets namespace exercise-14, replica count 3 and common label env=staging. Create the namespace, apply using kubectl apply -k, and verify three Ready Pods with env=staging and correct Service endpoints.
 
 ## Evidence to submit
 
-- Overlay YAML, rendered output and correct available Deployment and matching Service selector.
-
-Submit the commands or manifests you used and the requested evidence. Do not include private keys, tokens or secret values.
+Show the commands/manifests and evidence for each requested check. Do not share Secret values, private keys or tokens.

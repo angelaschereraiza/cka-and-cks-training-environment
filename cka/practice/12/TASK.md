@@ -1,17 +1,14 @@
-# Lab 12: Static persistent storage
+# Lab 12: Storage: PV, PVC, and StorageClass
 
 **Difficulty:** Medium | **Domain:** Storage | **Time target:** 15 min
 
-**Environment:** cluster. Run `cka-lab.sh prepare 12` on the control plane. Work in the namespace(s) cka-12.
+Run `cka-lab.sh prepare 12` before starting the timer. Work in `~/cka-practice/12/files`.
+Namespace(s): exercise-12.
 
 ## Task
 
-1. Create a 200Mi ReadWriteOnce PVC named records using the existing PV cka-12-records (no dynamic provisioner).
-2. Create a Pod writer using busybox:1.36 and mount the PVC at /data on k8s-worker-1. Write a marker to /data/marker.
-3. Delete and recreate writer with the same PVC and show the marker still exists.
+Create namespace `exercise-12`. Create PV `my-pv` (1Gi, ReadWriteOnce, storageClass manual, hostPath /data/exercise-12, reclaim Retain). Create PVC `my-pvc` (500Mi, RWO, class manual) and a long-running Pod `storage-consumer` mounting it at /data. Use the same worker for both consumer Pods because hostPath is node-local. Verify Bound and Running, write a test file, recreate the consumer with the same PVC and establish that the data survives. Remove consumer, delete PVC and inspect the PV's Released status.
 
 ## Evidence to submit
 
-- Bound PVC/PV, mount and data persistence across Pod recreation.
-
-Submit the commands or manifests you used and the requested evidence. Do not include private keys, tokens or secret values.
+Show the commands/manifests and evidence for each requested check. Do not share Secret values, private keys or tokens.

@@ -1,19 +1,26 @@
-# Lab 15: Gateway API routing
+# Lab 15: Gateway API: Gateway and HTTPRoute
 
 **Difficulty:** Medium | **Domain:** Services & Networking | **Time target:** 20 min
 
-**Environment:** addon. Run `cka-lab.sh prepare 15` on the control plane. Work in the namespace(s) cka-15.
-
-A controller is required; Cilium does not automatically enable Gateway API. See /opt/cka/practice/ADDONS.md. Shared controller installation is deliberate, not part of automatic fixture preparation.
+Run `cka-lab.sh prepare 15` before starting the timer. Work in `~/cka-practice/15/files`.
+Namespace: exercise-15.
 
 ## Task
 
-1. Ensure Gateway API CRDs and a compatible Gateway controller are installed according to ADDONS.md; identify its accepted GatewayClass.
-2. Create Gateway shop-gateway in cka-15 with an HTTP listener. Route requests with host shop.cka.test and path prefix / to the existing web Service.
-3. Confirm Gateway and HTTPRoute status conditions and verify HTTP access through the controller (port-forward or its reachable address).
+1. Create a namespace named `exercise-15`.
+2. Verify that an accepted GatewayClass exists in the cluster.
+3. Create a Gateway named `web-gateway` in `exercise-15`:
+   - Reference the existing GatewayClass.
+   - Listen on port 80, protocol HTTP.
+4. Create Deployment `web` using image `nginx:1.28` with 2 replicas.
+5. Expose the Deployment using a ClusterIP Service named `web-svc` on port 80.
+6. Create HTTPRoute `web-route`:
+   - Parent: `web-gateway`.
+   - Match path prefix `/`.
+   - Backend: `web-svc`, port 80.
+7. Verify that the Gateway is Programmed=True and the HTTPRoute is accepted and attached to the Gateway.
+8. Verify HTTP access through the Gateway where reachable.
 
 ## Evidence to submit
 
-- GatewayClass, Gateway/HTTPRoute conditions, routing resources and HTTP proof.
-
-Submit the commands or manifests you used and the requested evidence. Do not include private keys, tokens or secret values.
+Show the commands/manifests and evidence for each requested check. Do not share Secret values, private keys or tokens.

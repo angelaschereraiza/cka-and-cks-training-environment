@@ -1,17 +1,14 @@
-# Lab 17: Debugging a running Pod
+# Lab 17: kubectl debug: Pod and Node
 
 **Difficulty:** Medium | **Domain:** Troubleshooting | **Time target:** 15 min
 
-**Environment:** cluster. Run `cka-lab.sh prepare 17` on the control plane. Work in the namespace(s) cka-17.
+Run `cka-lab.sh prepare 17` before starting the timer. Work in `~/cka-practice/17/files`.
+Namespace(s): exercise-17.
 
 ## Task
 
-1. Use kubectl debug to add an ephemeral container to Pod minimal-web with a suitable troubleshooting image.
-2. Without replacing the original Pod, inspect DNS, listening ports and shared Pod network connectivity.
-3. Create a temporary debug copy of the Pod with a shell, inspect it, then delete only the copy.
+Create namespace exercise-17 and Pod `broken-app` (nginx:1.27). Attach an ephemeral debug container using busybox:1.36 targeting the broken-app container's processes. Inspect processes, filesystem and network; exit. Debug a node with host filesystem access, chroot /host, inspect kubelet status and exit. Delete any node-debugger Pods you created.
 
 ## Evidence to submit
 
-- Ephemeral container status, diagnostic outputs, original Pod still Ready and copy removed.
-
-Submit the commands or manifests you used and the requested evidence. Do not include private keys, tokens or secret values.
+Show the commands/manifests and evidence for each requested check. Do not share Secret values, private keys or tokens.

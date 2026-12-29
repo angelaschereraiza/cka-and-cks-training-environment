@@ -1,0 +1,1 @@
+Use ONLY the isolated kind kubeconfig: export KUBECONFIG=$HOME/cka-practice/27/files/kubeconfig. Tigera Operator manifest is staged here. Do not apply to the primary Cilium cluster. Unset KUBECONFIG after finishing.

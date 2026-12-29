@@ -1,20 +1,14 @@
-# Lab 31: GitOps application delivery with Argo CD (supplemental)
+# Lab 31: Argo CD Setup (GitOps Deployment)
 
 **Difficulty:** Hard | **Domain:** Cluster Architecture | **Time target:** 25 min
 
-**Environment:** addon. Run `cka-lab.sh prepare 31` on the control plane. Work in the namespace(s) cka-31.
-
-Requires internet, sufficient cluster resources and an explicit Argo CD installation. Use https://github.com/argoproj/argocd-example-apps.git path guestbook. See ADDONS.md. Do not add Git credentials; the example is public.
+Run `cka-lab.sh prepare 31` before starting the timer. Work in `~/cka-practice/31/files`.
+Namespace(s): argocd, exercise-31.
 
 ## Task
 
-1. Install a Kubernetes-compatible Argo CD release in a dedicated argocd namespace after confirming that no other Argo CD instance exists in the training cluster.
-2. Create Application cka-31-guestbook that tracks the guestbook directory of the public Argo CD example-apps Git repository and deploys into cka-31. Configure automated synchronization with self-healing and pruning.
-3. Verify the Application reaches Synced and Healthy and inspect the managed workload and Service. Introduce a reversible drift by changing the managed Deployment replicas; observe reconciliation.
-4. Delete the Application and remove only resources created for this exercise. Preserve unrelated namespaces and workloads.
+Supplemental GitOps exercise. Create namespace argocd and install Argo CD using the staged official installation manifest (includes the required CRDs; no separate duplicate CRD installation). Verify argocd-server is Running. Write and save application.yaml defining Application my-app in argocd, project default, repository https://github.com/argoproj/argo-cd-example-apps.git, path guestbook, target revision HEAD, in-cluster destination. Enable automated sync, pruning and self-healing, with CreateNamespace=true. Use namespace exercise-31 for guestbook to keep it isolated (upstream example uses default). Apply the Application and verify Synced/Healthy and the deployed resources. Port-forwarding the UI is optional.
 
 ## Evidence to submit
 
-- Version and health, Application YAML, sync/health conditions, proof of drift reconciliation and cleanup.
-
-Submit the commands or manifests you used and the requested evidence. Do not include private keys, tokens or secret values.
+Show the commands/manifests and evidence for each requested check. Do not share Secret values, private keys or tokens.

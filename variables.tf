@@ -23,3 +23,13 @@ variable "ssh_allowed_cidrs" {
   type    = list(string)
   default = ["0.0.0.0/0", "::/0"]
 }
+
+variable "training_profile" {
+  description = "cka: clean CKA exercise cluster; both: also start CKS fixtures"
+  type = string
+  default = "cka"
+  validation {
+    condition = contains(["cka", "both"], var.training_profile)
+    error_message = "training_profile must be cka or both."
+  }
+}

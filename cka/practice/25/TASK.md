@@ -1,20 +1,14 @@
-# Lab 25: Topology-aware volume binding
+# Lab 25: Storage with WaitForFirstConsumer Binding
 
 **Difficulty:** Hard | **Domain:** Storage | **Time target:** 20 min
 
-**Environment:** cluster. Run `cka-lab.sh prepare 25` on the control plane. Work in the namespace(s) cka-25.
-
-Static hostPath volumes with explicit node affinity model topology without a cloud CSI driver. Host directories are scoped to this lab.
+Run `cka-lab.sh prepare 25` before starting the timer. Work in `~/cka-practice/25/files`.
+Namespace(s): exercise-25.
 
 ## Task
 
-1. Inspect the two static PVs. Create a StorageClass cka-25-wffc using kubernetes.io/no-provisioner and delayed binding (WaitForFirstConsumer).
-2. Create a 500Mi ReadWriteOnce PVC data using the StorageClass; demonstrate that before a consumer is scheduled it remains Pending.
-3. Create a busybox consumer Pod constrained to k8s-worker-2 by nodeSelector (do not use nodeName), mounting data at /data.
-4. Confirm the PVC binds to the PV available on worker 2 and not worker 1. Write and retrieve a marker file; explain how binding was coordinated with scheduling.
+Create namespace exercise-25. Create StorageClass local-storage (provisioner kubernetes.io/no-provisioner, WaitForFirstConsumer). Create PV local-pv-1 (1Gi, RWO, local-storage, local path /tmp/k8s-pv) with appropriate node affinity for a prepared worker. Create PVC local-pvc (1Gi, RWO, local-storage) and observe why it's Pending before any consumer. Create app-pod, busybox:1.36, mounting it at /data and remaining running. Verify Bound and node placement; write and read a file to confirm usable storage.
 
 ## Evidence to submit
 
-- StorageClass and claim before/after, binding and node affinity, Pod placement and persistent data.
-
-Submit the commands or manifests you used and the requested evidence. Do not include private keys, tokens or secret values.
+Show the commands/manifests and evidence for each requested check. Do not share Secret values, private keys or tokens.

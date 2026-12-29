@@ -1,17 +1,14 @@
-# Lab 24: Change workload priorities
+# Lab 24: PriorityClass and Patch Operations
 
 **Difficulty:** Medium | **Domain:** Workloads & Scheduling | **Time target:** 15 min
 
-**Environment:** cluster. Run `cka-lab.sh prepare 24` on the control plane. Work in the namespace(s) cka-24.
+Run `cka-lab.sh prepare 24` before starting the timer. Work in `~/cka-practice/24/files`.
+Namespace(s): exercise-24.
 
 ## Task
 
-1. Create PriorityClass cka-24-important with value 5000 and no global default.
-2. Update the existing Deployment task-runner to use the new class. Ensure its existing Pods are replaced and both new replicas use the requested priority.
-3. Remove the priorityClassName from the Deployment when finished; verify rollout and remove the class.
+Create namespace exercise-24. Create PriorityClass high-priority with value 999999999 and description "Critical workload". Create Deployment critical-app (busybox:1.36, one long-running replica) without a priority class. Use kubectl patch to add priorityClassName high-priority. Verify the replacement Pod's class and priority. Create a second long-running Deployment at lower priority and compare scheduling order/priority; do not assume existing Pods are preempted without resource contention.
 
 ## Evidence to submit
 
-- Deployment template before/after, resolved Pod priorities, cleanup.
-
-Submit the commands or manifests you used and the requested evidence. Do not include private keys, tokens or secret values.
+Show the commands/manifests and evidence for each requested check. Do not share Secret values, private keys or tokens.

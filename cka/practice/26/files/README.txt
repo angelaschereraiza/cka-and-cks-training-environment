@@ -1,0 +1,1 @@
+After collecting evidence, cordon and drain worker-1 again from the control plane before restoring containerd. On worker-1: sudo cka-lab-node-recover.sh 26. Then confirm Ready and uncordon from control plane. If you edited files other than the backed-up kubelet flags, config and instance config, revert those changes too.

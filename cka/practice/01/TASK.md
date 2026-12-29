@@ -1,18 +1,18 @@
-# Lab 01: Pods and labels
+# Lab 01: Pod Basics
 
 **Difficulty:** Easy | **Domain:** Workloads & Scheduling | **Time target:** 10 min
 
-**Environment:** cluster. Run `cka-lab.sh prepare 01` on the control plane. Work in the namespace(s) cka-01.
+Run `cka-lab.sh prepare 01` before starting the timer. Work in `~/cka-practice/01/files`.
+Namespace(s): exercise-01.
 
 ## Task
 
-1. Create a Pod named web-check running nginx:1.27-alpine, with container name nginx and labels app=web-check and track=stable.
-2. Declare TCP container port 80. Create a second Pod named requester using busybox:1.36 that remains running.
-3. From requester, retrieve the web page using the IP of web-check. Save the manifest for web-check in your lab workspace.
+Create namespace `exercise-01`.
+
+Create Pod `web` using `nginx:1.27`, initially labelled `app=web` and `tier=frontend`. Request 64Mi memory and 100m CPU; limit memory to 128Mi and CPU to 250m.
+
+Confirm the Pod is Running and inspect labels and Pod IP. On the existing Pod, add `version=v1` and remove `tier`.
 
 ## Evidence to submit
 
-- Both Pods Ready, correct image, labels and port.
-- Successful HTTP response and saved YAML.
-
-Submit the commands or manifests you used and the requested evidence. Do not include private keys, tokens or secret values.
+Show the commands/manifests and evidence for each requested check. Do not share Secret values, private keys or tokens.

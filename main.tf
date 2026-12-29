@@ -84,7 +84,7 @@ resource "terraform_data" "cluster_bootstrap" {
   triggers_replace = concat(
     [for name in sort(keys(local.nodes)) : hcloud_server.kubernetes[name].id],
     [for name in sort(keys(local.nodes)) : hcloud_server_network.kubernetes[name].mac_address],
-    [filesha256("${path.module}/bootstrap-cluster.sh")],
+    [filesha256("${path.module}/bootstrap-cluster.sh"), var.training_profile],
     [for file_path in sort(tolist(setunion(
       fileset(path.module, "cks/**"),
       fileset(path.module, "cka/**"),
@@ -94,7 +94,7 @@ resource "terraform_data" "cluster_bootstrap" {
   )
   depends_on = [hcloud_server_network.kubernetes, hcloud_firewall.kubernetes]
   provisioner "local-exec" {
-    command = "${path.module}/bootstrap-cluster.sh '${pathexpand(var.ssh_private_key_path)}' '${hcloud_server.kubernetes["k8s-control-1"].ipv4_address}' '${hcloud_server.kubernetes["k8s-worker-1"].ipv4_address}' '${hcloud_server.kubernetes["k8s-worker-2"].ipv4_address}' '${local.nodes["k8s-control-1"]}' '${hcloud_server_network.kubernetes["k8s-control-1"].mac_address}' '${local.nodes["k8s-worker-1"]}' '${hcloud_server_network.kubernetes["k8s-worker-1"].mac_address}' '${local.nodes["k8s-worker-2"]}' '${hcloud_server_network.kubernetes["k8s-worker-2"].mac_address}'"
+    command = "${path.module}/bootstrap-cluster.sh '${pathexpand(var.ssh_private_key_path)}' '${hcloud_server.kubernetes["k8s-control-1"].ipv4_address}' '${hcloud_server.kubernetes["k8s-worker-1"].ipv4_address}' '${hcloud_server.kubernetes["k8s-worker-2"].ipv4_address}' '${local.nodes["k8s-control-1"]}' '${hcloud_server_network.kubernetes["k8s-control-1"].mac_address}' '${local.nodes["k8s-worker-1"]}' '${hcloud_server_network.kubernetes["k8s-worker-1"].mac_address}' '${local.nodes["k8s-worker-2"]}' '${hcloud_server_network.kubernetes["k8s-worker-2"].mac_address}' '${var.training_profile}'"
   }
 }
 output "servers" {

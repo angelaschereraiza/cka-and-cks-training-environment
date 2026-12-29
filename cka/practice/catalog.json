@@ -1,241 +1,296 @@
 [
   {
     "id": "01",
-    "title": "Pods and labels",
+    "title": "Pod Basics",
     "domain": "Workloads & Scheduling",
     "difficulty": "Easy",
     "minutes": 10,
     "mode": "cluster",
     "namespaces": [
-      "cka-01"
+      "exercise-01"
     ],
-    "cluster_cleanup": []
+    "cluster_cleanup": [],
+    "source": "https://github.com/theplatformlab/CKA-Certified-Kubernetes-Administrator/blob/main/exercises/01-pod-basics/README.md",
+    "fixture_namespaces": []
   },
   {
     "id": "02",
-    "title": "Multiple containers and shared volume",
+    "title": "Multi-Container Pod (Sidecar Logging)",
     "domain": "Workloads & Scheduling",
     "difficulty": "Medium",
     "minutes": 15,
     "mode": "cluster",
     "namespaces": [
-      "cka-02"
+      "exercise-02"
     ],
-    "cluster_cleanup": []
+    "cluster_cleanup": [],
+    "source": "https://github.com/theplatformlab/CKA-Certified-Kubernetes-Administrator/blob/main/exercises/02-multi-container-pod/README.md",
+    "fixture_namespaces": []
   },
   {
     "id": "03",
-    "title": "Configuration and credentials",
+    "title": "ConfigMap and Secret",
     "domain": "Workloads & Scheduling",
     "difficulty": "Easy",
     "minutes": 10,
     "mode": "cluster",
     "namespaces": [
-      "cka-03"
+      "exercise-03"
     ],
-    "cluster_cleanup": []
+    "cluster_cleanup": [],
+    "source": "https://github.com/theplatformlab/CKA-Certified-Kubernetes-Administrator/blob/main/exercises/03-configmap-secret/README.md",
+    "fixture_namespaces": []
   },
   {
     "id": "04",
-    "title": "Least-privilege RBAC",
+    "title": "RBAC",
     "domain": "Cluster Architecture",
     "difficulty": "Medium",
     "minutes": 15,
     "mode": "cluster",
     "namespaces": [
-      "cka-04"
+      "exercise-04"
     ],
-    "cluster_cleanup": []
+    "cluster_cleanup": [
+      "clusterrole/node-viewer",
+      "clusterrolebinding/dev-node-access"
+    ],
+    "source": "https://github.com/theplatformlab/CKA-Certified-Kubernetes-Administrator/blob/main/exercises/04-rbac/README.md",
+    "fixture_namespaces": []
   },
   {
     "id": "05",
-    "title": "Ingress traffic isolation",
+    "title": "NetworkPolicy",
     "domain": "Services & Networking",
     "difficulty": "Medium",
     "minutes": 20,
     "mode": "cluster",
     "namespaces": [
-      "cka-05"
+      "exercise-05"
     ],
-    "cluster_cleanup": []
+    "cluster_cleanup": [],
+    "source": "https://github.com/theplatformlab/CKA-Certified-Kubernetes-Administrator/blob/main/exercises/05-networkpolicy/README.md",
+    "fixture_namespaces": [
+      "exercise-05"
+    ]
   },
   {
     "id": "06",
-    "title": "Rolling update and rollback",
+    "title": "Deployment Rolling Update and Rollback",
     "domain": "Workloads & Scheduling",
     "difficulty": "Easy",
     "minutes": 10,
     "mode": "cluster",
     "namespaces": [
-      "cka-06"
+      "exercise-06"
     ],
-    "cluster_cleanup": []
+    "cluster_cleanup": [],
+    "source": "https://github.com/theplatformlab/CKA-Certified-Kubernetes-Administrator/blob/main/exercises/06-deployment-rollout/README.md",
+    "fixture_namespaces": []
   },
   {
     "id": "07",
-    "title": "Stateful workload",
+    "title": "StatefulSet Deployment",
     "domain": "Workloads & Scheduling",
     "difficulty": "Medium",
     "minutes": 15,
-    "mode": "cluster",
+    "mode": "addon",
     "namespaces": [
-      "cka-07"
+      "exercise-07"
     ],
-    "cluster_cleanup": []
+    "cluster_cleanup": [],
+    "source": "https://github.com/theplatformlab/CKA-Certified-Kubernetes-Administrator/blob/main/exercises/07-statefulset/README.md",
+    "fixture_namespaces": [
+      "exercise-07"
+    ]
   },
   {
     "id": "08",
-    "title": "Node maintenance and disruption",
+    "title": "Node Drain and Cordon",
     "domain": "Cluster Architecture",
     "difficulty": "Easy",
     "minutes": 10,
     "mode": "disruptive",
     "namespaces": [
-      "cka-08"
+      "exercise-08"
     ],
-    "cluster_cleanup": []
+    "cluster_cleanup": [],
+    "source": "https://github.com/theplatformlab/CKA-Certified-Kubernetes-Administrator/blob/main/exercises/08-node-drain-cordon/README.md",
+    "fixture_namespaces": [
+      "exercise-08"
+    ]
   },
   {
     "id": "09",
-    "title": "Kubeadm upgrade across nodes",
+    "title": "kubeadm Cluster Upgrade",
     "domain": "Cluster Architecture",
     "difficulty": "Hard",
     "minutes": 25,
-    "mode": "manual",
+    "mode": "disruptive",
     "namespaces": [],
-    "cluster_cleanup": []
+    "cluster_cleanup": [],
+    "source": "https://github.com/theplatformlab/CKA-Certified-Kubernetes-Administrator/blob/main/exercises/09-kubeadm-upgrade/README.md",
+    "fixture_namespaces": []
   },
   {
     "id": "10",
-    "title": "Kubelet-managed static Pod",
+    "title": "Static Pod",
     "domain": "Workloads & Scheduling",
     "difficulty": "Easy",
     "minutes": 10,
     "mode": "cluster",
     "namespaces": [
-      "cka-10"
+      "exercise-10"
     ],
-    "cluster_cleanup": []
+    "cluster_cleanup": [],
+    "source": "https://github.com/theplatformlab/CKA-Certified-Kubernetes-Administrator/blob/main/exercises/10-static-pod/README.md",
+    "fixture_namespaces": [
+      "exercise-10"
+    ]
   },
   {
     "id": "11",
-    "title": "Multi-layer cluster troubleshooting",
+    "title": "Troubleshoot Cluster Components",
     "domain": "Troubleshooting",
     "difficulty": "Hard",
     "minutes": 25,
-    "mode": "cluster",
+    "mode": "disruptive",
     "namespaces": [
-      "cka-11"
+      "exercise-11"
     ],
-    "cluster_cleanup": []
+    "cluster_cleanup": [],
+    "source": "https://github.com/theplatformlab/CKA-Certified-Kubernetes-Administrator/blob/main/exercises/11-troubleshoot-cluster/README.md",
+    "fixture_namespaces": [
+      "exercise-11"
+    ]
   },
   {
     "id": "12",
-    "title": "Static persistent storage",
+    "title": "Storage: PV, PVC, and StorageClass",
     "domain": "Storage",
     "difficulty": "Medium",
     "minutes": 15,
     "mode": "cluster",
     "namespaces": [
-      "cka-12"
+      "exercise-12"
     ],
     "cluster_cleanup": [
-      "pv/cka-12-records"
-    ]
+      "pv/my-pv"
+    ],
+    "source": "https://github.com/theplatformlab/CKA-Certified-Kubernetes-Administrator/blob/main/exercises/12-storage-pv-pvc/README.md",
+    "fixture_namespaces": []
   },
   {
     "id": "13",
-    "title": "Helm installation and upgrade",
+    "title": "Helm Install, Upgrade, and Rollback",
     "domain": "Cluster Architecture",
     "difficulty": "Medium",
     "minutes": 15,
     "mode": "cluster",
     "namespaces": [
-      "cka-13"
+      "exercise-13"
     ],
-    "cluster_cleanup": []
+    "cluster_cleanup": [],
+    "source": "https://github.com/theplatformlab/CKA-Certified-Kubernetes-Administrator/blob/main/exercises/13-helm-install-upgrade/README.md",
+    "fixture_namespaces": []
   },
   {
     "id": "14",
-    "title": "Kustomize overlays",
+    "title": "Kustomize: Base and Overlay",
     "domain": "Cluster Architecture",
     "difficulty": "Medium",
     "minutes": 15,
     "mode": "cluster",
     "namespaces": [
-      "cka-14"
+      "exercise-14"
     ],
-    "cluster_cleanup": []
+    "cluster_cleanup": [],
+    "source": "https://github.com/theplatformlab/CKA-Certified-Kubernetes-Administrator/blob/main/exercises/14-kustomize-overlays/README.md",
+    "fixture_namespaces": []
   },
   {
     "id": "15",
-    "title": "Gateway API routing",
+    "title": "Gateway API: Gateway and HTTPRoute",
     "domain": "Services & Networking",
     "difficulty": "Medium",
     "minutes": 20,
     "mode": "addon",
     "namespaces": [
-      "cka-15"
+      "exercise-15"
     ],
-    "cluster_cleanup": []
+    "cluster_cleanup": [],
+    "source": "https://github.com/theplatformlab/CKA-Certified-Kubernetes-Administrator/blob/main/exercises/15-gateway-api/README.md",
+    "fixture_namespaces": []
   },
   {
     "id": "16",
-    "title": "CPU-based autoscaling",
+    "title": "Horizontal Pod Autoscaler",
     "domain": "Workloads & Scheduling",
     "difficulty": "Medium",
     "minutes": 15,
     "mode": "addon",
     "namespaces": [
-      "cka-16"
+      "exercise-16"
     ],
-    "cluster_cleanup": []
+    "cluster_cleanup": [],
+    "source": "https://github.com/theplatformlab/CKA-Certified-Kubernetes-Administrator/blob/main/exercises/16-hpa/README.md",
+    "fixture_namespaces": []
   },
   {
     "id": "17",
-    "title": "Debugging a running Pod",
+    "title": "kubectl debug: Pod and Node",
     "domain": "Troubleshooting",
     "difficulty": "Medium",
     "minutes": 15,
     "mode": "cluster",
     "namespaces": [
-      "cka-17"
+      "exercise-17"
     ],
-    "cluster_cleanup": []
+    "cluster_cleanup": [],
+    "source": "https://github.com/theplatformlab/CKA-Certified-Kubernetes-Administrator/blob/main/exercises/17-kubectl-debug/README.md",
+    "fixture_namespaces": []
   },
   {
     "id": "18",
-    "title": "CRI adapter setup (supplemental)",
+    "title": "CRI-dockerd Installation & Configuration",
     "domain": "Cluster Architecture",
     "difficulty": "Medium",
     "minutes": 15,
-    "mode": "manual",
+    "mode": "disruptive",
     "namespaces": [],
-    "cluster_cleanup": []
+    "cluster_cleanup": [],
+    "source": "https://github.com/theplatformlab/CKA-Certified-Kubernetes-Administrator/blob/main/exercises/18-cri-dockerd-setup/README.md",
+    "fixture_namespaces": []
   },
   {
     "id": "19",
-    "title": "Ingress routing",
+    "title": "Classic Ingress",
     "domain": "Services & Networking",
     "difficulty": "Medium",
     "minutes": 15,
     "mode": "addon",
     "namespaces": [
-      "cka-19"
+      "exercise-19"
     ],
-    "cluster_cleanup": []
+    "cluster_cleanup": [],
+    "source": "https://github.com/theplatformlab/CKA-Certified-Kubernetes-Administrator/blob/main/exercises/19-ingress-classic/README.md",
+    "fixture_namespaces": []
   },
   {
     "id": "20",
-    "title": "Pod Security admission",
+    "title": "Pod Security Standards",
     "domain": "Workloads & Scheduling",
     "difficulty": "Medium",
     "minutes": 15,
-    "mode": "cluster",
+    "mode": "addon",
     "namespaces": [
-      "cka-20"
+      "exercise-20",
+      "exercise-20-baseline",
+      "exercise-20-audit"
     ],
-    "cluster_cleanup": []
+    "cluster_cleanup": [],
+    "source": "https://github.com/theplatformlab/CKA-Certified-Kubernetes-Administrator/blob/main/exercises/20-pod-security-standards/README.md",
+    "fixture_namespaces": []
   },
   {
     "id": "21",
@@ -245,173 +300,216 @@
     "minutes": 15,
     "mode": "cluster",
     "namespaces": [
-      "cka-21"
+      "exercise-21"
     ],
-    "cluster_cleanup": []
+    "cluster_cleanup": [],
+    "source": "https://github.com/theplatformlab/CKA-Certified-Kubernetes-Administrator/blob/main/exercises/21-jobs-cronjobs/README.md",
+    "fixture_namespaces": [
+      "exercise-21"
+    ]
   },
   {
     "id": "22",
-    "title": "Pod priorities and scheduling",
+    "title": "PriorityClass",
     "domain": "Workloads & Scheduling",
     "difficulty": "Medium",
     "minutes": 15,
     "mode": "cluster",
     "namespaces": [
-      "cka-22"
+      "exercise-22"
     ],
     "cluster_cleanup": [
-      "priorityclass/cka-22-batch",
-      "priorityclass/cka-22-urgent"
+      "priorityclass/high-priority",
+      "priorityclass/low-priority"
+    ],
+    "source": "https://github.com/theplatformlab/CKA-Certified-Kubernetes-Administrator/blob/main/exercises/22-priorityclass/README.md",
+    "fixture_namespaces": [
+      "exercise-22"
     ]
   },
   {
     "id": "23",
-    "title": "Resource requests, limits and scheduling pressure",
+    "title": "Resource Requests Tuning (Pods Won't Schedule)",
     "domain": "Workloads & Scheduling",
     "difficulty": "Hard",
     "minutes": 20,
-    "mode": "cluster",
+    "mode": "addon",
     "namespaces": [
-      "cka-23"
+      "exercise-23",
+      "exercise-23-capacity"
     ],
-    "cluster_cleanup": []
+    "cluster_cleanup": [],
+    "source": "https://github.com/theplatformlab/CKA-Certified-Kubernetes-Administrator/blob/main/exercises/23-resource-requests-tuning/README.md",
+    "fixture_namespaces": []
   },
   {
     "id": "24",
-    "title": "Change workload priorities",
+    "title": "PriorityClass and Patch Operations",
     "domain": "Workloads & Scheduling",
     "difficulty": "Medium",
     "minutes": 15,
     "mode": "cluster",
     "namespaces": [
-      "cka-24"
+      "exercise-24"
     ],
     "cluster_cleanup": [
-      "priorityclass/cka-24-important"
-    ]
+      "priorityclass/high-priority"
+    ],
+    "source": "https://github.com/theplatformlab/CKA-Certified-Kubernetes-Administrator/blob/main/exercises/24-priorityclass-patch/README.md",
+    "fixture_namespaces": []
   },
   {
     "id": "25",
-    "title": "Topology-aware volume binding",
+    "title": "Storage with WaitForFirstConsumer Binding",
     "domain": "Storage",
     "difficulty": "Hard",
     "minutes": 20,
-    "mode": "cluster",
+    "mode": "addon",
     "namespaces": [
-      "cka-25"
+      "exercise-25"
     ],
     "cluster_cleanup": [
-      "pv/cka-25-node1",
-      "pv/cka-25-node2",
-      "storageclass/cka-25-wffc"
-    ]
+      "pv/local-pv-1",
+      "storageclass/local-storage"
+    ],
+    "source": "https://github.com/theplatformlab/CKA-Certified-Kubernetes-Administrator/blob/main/exercises/25-storage-waitforfirstconsumer/README.md",
+    "fixture_namespaces": []
   },
   {
     "id": "26",
-    "title": "CRI-dockerd installation and diagnostics (supplemental)",
+    "title": "CRI-dockerd Installation and Configuration",
     "domain": "Cluster Architecture",
     "difficulty": "Hard",
     "minutes": 30,
-    "mode": "manual",
+    "mode": "disruptive",
     "namespaces": [],
-    "cluster_cleanup": []
+    "cluster_cleanup": [],
+    "source": "https://github.com/theplatformlab/CKA-Certified-Kubernetes-Administrator/blob/main/exercises/26-cri-dockerd-setup/README.md",
+    "fixture_namespaces": []
   },
   {
     "id": "27",
-    "title": "Install Calico using the Tigera Operator",
+    "title": "CNI Installation (Calico/Tigera Operator)",
     "domain": "Cluster Architecture",
     "difficulty": "Hard",
     "minutes": 30,
-    "mode": "manual",
+    "mode": "disruptive",
     "namespaces": [],
-    "cluster_cleanup": []
+    "cluster_cleanup": [],
+    "source": "https://github.com/theplatformlab/CKA-Certified-Kubernetes-Administrator/blob/main/exercises/27-cni-tigera-install/README.md",
+    "fixture_namespaces": []
   },
   {
     "id": "28",
-    "title": "Cross-namespace ingress and egress controls",
+    "title": "Complex NetworkPolicy (Multi-Namespace, Traffic Control)",
     "domain": "Services & Networking",
     "difficulty": "Hard",
     "minutes": 25,
     "mode": "cluster",
     "namespaces": [
-      "cka-28-front",
-      "cka-28-back",
-      "cka-28-db"
+      "frontend",
+      "backend",
+      "database"
     ],
-    "cluster_cleanup": []
+    "cluster_cleanup": [],
+    "source": "https://github.com/theplatformlab/CKA-Certified-Kubernetes-Administrator/blob/main/exercises/28-network-policy-complex/README.md",
+    "fixture_namespaces": []
   },
   {
     "id": "29",
-    "title": "Diagnose etcd connectivity",
+    "title": "Troubleshoot Broken Cluster (Incorrect etcd Endpoint)",
     "domain": "Troubleshooting",
     "difficulty": "Hard",
     "minutes": 20,
-    "mode": "cluster",
-    "namespaces": [
-      "cka-29"
-    ],
-    "cluster_cleanup": []
+    "mode": "disruptive",
+    "namespaces": [],
+    "cluster_cleanup": [],
+    "source": "https://github.com/theplatformlab/CKA-Certified-Kubernetes-Administrator/blob/main/exercises/29-troubleshoot-etcd-endpoint/README.md",
+    "fixture_namespaces": []
   },
   {
     "id": "30",
-    "title": "Repair TLS web-service configuration (supplemental)",
+    "title": "TLS Configuration Update (Cipher Support)",
     "domain": "Supplemental",
     "difficulty": "Hard",
     "minutes": 20,
-    "mode": "cluster",
+    "mode": "addon",
     "namespaces": [
-      "cka-30"
+      "exercise-30"
     ],
-    "cluster_cleanup": []
+    "cluster_cleanup": [],
+    "source": "https://github.com/theplatformlab/CKA-Certified-Kubernetes-Administrator/blob/main/exercises/30-tls-configuration-update/README.md",
+    "fixture_namespaces": [
+      "exercise-30"
+    ]
   },
   {
     "id": "31",
-    "title": "GitOps application delivery with Argo CD (supplemental)",
+    "title": "Argo CD Setup (GitOps Deployment)",
     "domain": "Cluster Architecture",
     "difficulty": "Hard",
     "minutes": 25,
     "mode": "addon",
     "namespaces": [
-      "cka-31"
+      "argocd",
+      "exercise-31"
     ],
-    "cluster_cleanup": []
+    "cluster_cleanup": [
+      "crd/applications.argoproj.io",
+      "crd/appprojects.argoproj.io",
+      "crd/applicationsets.argoproj.io"
+    ],
+    "source": "https://github.com/theplatformlab/CKA-Certified-Kubernetes-Administrator/blob/main/exercises/31-argocd-gitops-setup/README.md",
+    "fixture_namespaces": []
   },
   {
     "id": "32",
-    "title": "Service endpoint troubleshooting",
+    "title": "Troubleshoot a Service with No Endpoints",
     "domain": "Services & Networking",
     "difficulty": "Medium",
     "minutes": 15,
     "mode": "cluster",
     "namespaces": [
-      "cka-32"
+      "exercise-32"
     ],
-    "cluster_cleanup": []
+    "cluster_cleanup": [],
+    "source": "https://github.com/theplatformlab/CKA-Certified-Kubernetes-Administrator/blob/main/exercises/32-service-endpoints-troubleshooting/README.md",
+    "fixture_namespaces": [
+      "exercise-32"
+    ]
   },
   {
     "id": "33",
-    "title": "Named ports and NodePort Services",
+    "title": "Named Container Ports and NodePort",
     "domain": "Services & Networking",
     "difficulty": "Medium",
     "minutes": 15,
     "mode": "cluster",
     "namespaces": [
-      "cka-33"
+      "exercise-33"
     ],
-    "cluster_cleanup": []
+    "cluster_cleanup": [],
+    "source": "https://github.com/theplatformlab/CKA-Certified-Kubernetes-Administrator/blob/main/exercises/33-named-port-nodeport/README.md",
+    "fixture_namespaces": [
+      "exercise-33"
+    ]
   },
   {
     "id": "34",
-    "title": "API discovery and custom resources",
+    "title": "CRD Discovery and kubectl explain",
     "domain": "Cluster Architecture",
     "difficulty": "Medium",
     "minutes": 15,
     "mode": "cluster",
     "namespaces": [
-      "cka-34"
+      "exercise-34"
     ],
     "cluster_cleanup": [
-      "crd/trainingwidgets.cka.training"
+      "crd/databases.platform.example"
+    ],
+    "source": "https://github.com/theplatformlab/CKA-Certified-Kubernetes-Administrator/blob/main/exercises/34-crd-discovery/README.md",
+    "fixture_namespaces": [
+      "exercise-34"
     ]
   }
 ]

@@ -1,18 +1,14 @@
-# Lab 02: Multiple containers and shared volume
+# Lab 02: Multi-Container Pod (Sidecar Logging)
 
 **Difficulty:** Medium | **Domain:** Workloads & Scheduling | **Time target:** 15 min
 
-**Environment:** cluster. Run `cka-lab.sh prepare 02` on the control plane. Work in the namespace(s) cka-02.
+Run `cka-lab.sh prepare 02` before starting the timer. Work in `~/cka-practice/02/files`.
+Namespace(s): exercise-02.
 
 ## Task
 
-1. Create a Pod named report-pipe with two busybox:1.36 containers named producer and consumer.
-2. Mount a shared emptyDir at /reports in both containers. The producer writes the text training-ok to /reports/status every five seconds; the consumer reads it repeatedly and writes it to its own logs.
-3. Both containers must remain running. Set each container's memory request to 16Mi.
+In your new namespace `exercise-02`, create Pod `logger`. Its main container `app` uses `busybox:1.36` and appends one line to `/var/log/app/app.log` every 3 seconds. Its native sidecar `log-agent` is an init container with restartPolicy Always, image `busybox:1.36`, and command `tail -F /var/log/app/app.log`. Both mount the same emptyDir `log-volume` at `/var/log/app`. Confirm both run and show streamed sidecar logs.
 
 ## Evidence to submit
 
-- Pod has two Ready containers and shared volume.
-- Logs from consumer include training-ok; requests are correct.
-
-Submit the commands or manifests you used and the requested evidence. Do not include private keys, tokens or secret values.
+Show the commands/manifests and evidence for each requested check. Do not share Secret values, private keys or tokens.

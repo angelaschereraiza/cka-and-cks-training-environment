@@ -1,21 +1,14 @@
-# Lab 09: Kubeadm upgrade across nodes
+# Lab 09: kubeadm Cluster Upgrade
 
 **Difficulty:** Hard | **Domain:** Cluster Architecture | **Time target:** 25 min
 
-**Environment:** manual. Run `cka-lab.sh prepare 09` to stage any local files; follow the environment requirements below.
-
-Run on a fresh disposable copy of your kubeadm training cluster, never on a cluster needed for ongoing CKS work. Kubernetes apt repositories are minor-version-specific; consult https://kubernetes.io/docs/tasks/administer-cluster/kubeadm/kubeadm-upgrade/. No automatic downgrade or cleanup; rebuild the test cluster when finished.
+Run `cka-lab.sh prepare 09` before starting the timer. Work in `~/cka-practice/09/files`.
+Node/cluster access as specified below.
 
 ## Task
 
-1. Record Kubernetes component versions and confirm all nodes and core services are healthy. Take a verified etcd snapshot before changes.
-2. Choose the next supported Kubernetes minor release available in the package repositories (never skip a minor); if unavailable, use a newer patch of the current minor and record that limitation.
-3. Upgrade kubeadm and the control-plane components first, then update the control-plane kubelet and kubectl. Perform the required package hold/unhold and service steps.
-4. Upgrade both workers one at a time: respect draining, version skew and the worker-specific kubeadm upgrade workflow. Restore schedulability after each.
-5. Verify every node reports the target version and Ready, control-plane components are healthy, and workloads still run.
+Inspect the installed Kubernetes and kubeadm versions. Upgrade the disposable kubeadm control plane and all workers to the next minor version using the relevant package repository. On the control plane upgrade kubeadm, inspect the upgrade plan, apply the target, upgrade kubelet/kubectl and restart kubelet. On each worker perform maintenance, upgrade kubeadm, apply the node upgrade, upgrade kubelet/kubectl, restart kubelet, and restore scheduling. Prove all nodes are Ready on the target version and the API is healthy. The target follows the actual starting version (fresh v1.36.x lab: v1.37.x); see the staged target note, not a downgrade to the upstream example v1.35.x.
 
 ## Evidence to submit
 
-- Snapshot status, upgrade plan, sequence of commands, package/component versions and final nodes/core workloads.
-
-Submit the commands or manifests you used and the requested evidence. Do not include private keys, tokens or secret values.
+Show the commands/manifests and evidence for each requested check. Do not share Secret values, private keys or tokens.

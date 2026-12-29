@@ -6,3 +6,6 @@ ssh_key_name = "training-key"
 ssh_private_key_path = "~/.ssh/training_key"
 ssh_public_key_path = "~/.ssh/training_key.pub"
 ssh_allowed_cidrs = [""]
+
+# "cka" prepares CKA-only; "both" also loads CKS exercises.
+training_profile = "cka"
